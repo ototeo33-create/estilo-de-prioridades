@@ -1,0 +1,528 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu Estilo de Prioridades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&display=swap">
+<style>
+  :root{
+    --paper:#FAF1E4;
+    --surface:#FFFBF4;
+    --surface-2:#F1E2C8;
+    --ink:#2B1D12;
+    --muted:#8A7355;
+    --line:#E3CFA8;
+    --shadow:rgba(43,29,18,0.18);
+    --q1:#C7371F;
+    --q2:#BD8B0B;
+    --q3:#D9823C;
+    --q4:#9C8168;
+    --font-display:'Exo 2',system-ui,sans-serif;
+    --font-body:'Exo 2',-apple-system,'Segoe UI',system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#1E140C; --surface:#2A1D12; --surface-2:#3A2A1A; --ink:#F5E8D6;
+      --muted:#C4A883; --line:#4A3623; --shadow:rgba(0,0,0,0.5);
+      --q1:#E8664A; --q2:#E0B23A; --q3:#E89A66; --q4:#BBA083;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#1E140C; --surface:#2A1D12; --surface-2:#3A2A1A; --ink:#F5E8D6;
+    --muted:#C4A883; --line:#4A3623; --shadow:rgba(0,0,0,0.5);
+    --q1:#E8664A; --q2:#E0B23A; --q3:#E89A66; --q4:#BBA083;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);color:var(--ink);font-family:var(--font-body);
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;}
+  .page{max-width:660px;margin:0 auto;padding:30px 20px 70px;}
+  button{font-family:inherit;}
+  a{color:inherit;}
+  button:focus-visible, .opt:focus-visible{outline:3px solid var(--q2);outline-offset:2px;}
+  [hidden]{display:none !important;}
+
+  .eyebrow{font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+
+  /* ---------- Intro ---------- */
+  .intro{display:flex;flex-direction:column;gap:28px;}
+  .hero{
+    background:radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--q1) 16%, transparent), transparent 60%),
+               radial-gradient(circle at 100% 20%, color-mix(in srgb, var(--q3) 18%, transparent), transparent 55%);
+    padding:6px 0 0;
+  }
+  .intro h1{font-size:clamp(2.4rem,7.5vw,3.5rem);font-weight:900;line-height:.98;letter-spacing:-.01em;margin-top:6px;}
+  .intro .lead{color:var(--muted);font-size:1.05rem;max-width:52ch;margin:10px 0 0;}
+
+  .hero-chart-wrap{
+    background:var(--surface);border:1px solid var(--line);padding:22px;
+    display:flex;flex-direction:column;align-items:center;gap:16px;
+  }
+  .quote{
+    font-family:var(--font-display);font-weight:700;font-size:1.3rem;line-height:1.18;
+    text-align:center;max-width:26ch;color:var(--ink);
+  }
+  .quote span{font-weight:600;font-size:.72rem;color:var(--muted);display:block;margin-top:10px;letter-spacing:.06em;text-transform:uppercase;}
+
+  .quad-legend{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;}
+  .quad-card{
+    border:1px solid var(--line);padding:14px 16px;display:flex;gap:10px;align-items:flex-start;
+  }
+  .quad-card .qemoji{font-size:1.5rem;line-height:1;flex:none;}
+  .quad-card .qcode{font-weight:700;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;}
+  .quad-card .qverb{font-family:var(--font-display);font-weight:800;font-size:1.25rem;line-height:1.05;margin-top:2px;}
+  .quad-card .qwhen{font-size:.8rem;color:var(--muted);margin-top:3px;}
+  .quad-card.c1{background:color-mix(in srgb, var(--q1) 12%, var(--surface));} .quad-card.c1 .qcode{color:var(--q1);}
+  .quad-card.c2{background:color-mix(in srgb, var(--q2) 12%, var(--surface));} .quad-card.c2 .qcode{color:var(--q2);}
+  .quad-card.c3{background:color-mix(in srgb, var(--q3) 12%, var(--surface));} .quad-card.c3 .qcode{color:var(--q3);}
+  .quad-card.c4{background:color-mix(in srgb, var(--q4) 16%, var(--surface));} .quad-card.c4 .qcode{color:var(--q4);}
+
+  .how-it-works{display:flex;flex-direction:column;gap:6px;}
+  .how-it-works h2{font-size:1.4rem;font-weight:800;}
+  .how-it-works p{color:var(--muted);font-size:.95rem;max-width:56ch;margin:4px 0 0;}
+
+  .start-btn{
+    align-self:flex-start;background:var(--ink);color:var(--paper);border:none;
+    font-family:var(--font-body);font-weight:700;font-size:1rem;padding:15px 30px;cursor:pointer;
+  }
+  .start-btn:hover{background:var(--q1);}
+
+  /* ---------- Quiz ---------- */
+  .quiz-head{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px;
+  }
+  .quiz-progress{font-weight:600;font-size:.8rem;color:var(--muted);}
+  .quiz-progress b{color:var(--ink);font-variant-numeric:tabular-nums;}
+  .progress-bar{height:4px;background:var(--surface-2);margin-top:6px;width:160px;}
+  .progress-fill{height:100%;background:var(--q1);transition:width .25s ease;}
+
+  .q-ctx{
+    display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.72rem;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;
+  }
+  .q-text{font-family:var(--font-display);font-weight:700;font-size:1.18rem;line-height:1.35;margin:0 0 20px;max-width:56ch;}
+
+  .opts{display:flex;flex-direction:column;gap:10px;}
+  .opt{
+    text-align:left;background:var(--surface);border:1px solid var(--line);padding:14px 16px;
+    font-size:.96rem;color:var(--ink);cursor:pointer;line-height:1.45;
+  }
+  .opt:hover:not(:disabled){border-color:var(--ink);}
+  .opt:disabled{cursor:default;}
+  .opt.picked{border-color:var(--ink);background:var(--surface-2);}
+
+  /* ---------- Results ---------- */
+  .results{display:flex;flex-direction:column;gap:28px;}
+  .result-head{
+    text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;
+    padding:26px 20px;border:1px solid var(--line);
+  }
+  .result-head.c1{background:color-mix(in srgb, var(--q1) 14%, var(--surface));}
+  .result-head.c2{background:color-mix(in srgb, var(--q2) 14%, var(--surface));}
+  .result-head.c3{background:color-mix(in srgb, var(--q3) 14%, var(--surface));}
+  .result-head.c4{background:color-mix(in srgb, var(--q4) 18%, var(--surface));}
+  .result-head.cmixed{background:linear-gradient(90deg, color-mix(in srgb, var(--q1) 10%, var(--surface)), color-mix(in srgb, var(--q2) 10%, var(--surface)), color-mix(in srgb, var(--q3) 10%, var(--surface)), color-mix(in srgb, var(--q4) 10%, var(--surface)));}
+  .result-emoji{font-size:2.6rem;line-height:1;}
+  .result-tag{font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;}
+  .result-name{font-size:clamp(2.1rem,7vw,3rem);font-weight:900;line-height:1;}
+  .result-blurb{color:var(--muted);max-width:48ch;font-size:1rem;margin:4px 0 0;}
+
+  .tally{display:flex;flex-direction:column;gap:8px;}
+  .tally-row{display:grid;grid-template-columns:120px 1fr 40px;align-items:center;gap:10px;}
+  .tally-label{font-size:.74rem;font-weight:700;letter-spacing:.01em;display:flex;align-items:center;gap:6px;}
+  .tally-track{height:10px;background:var(--surface-2);position:relative;}
+  .tally-fill{height:100%;}
+  .tally-fill.c1{background:var(--q1);} .tally-fill.c2{background:var(--q2);}
+  .tally-fill.c3{background:var(--q3);} .tally-fill.c4{background:var(--q4);}
+  .tally-n{font-weight:600;font-size:.82rem;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);}
+
+  .tips-box{background:var(--surface);border:1px solid var(--line);padding:20px 22px;}
+  .tips-box .eyebrow{display:block;margin-bottom:10px;}
+  .tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .tips li{font-size:.94rem;line-height:1.5;padding-left:20px;position:relative;}
+  .tips li::before{content:"—";position:absolute;left:0;color:var(--muted);font-weight:700;}
+
+  .result-actions{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn-secondary{
+    background:none;border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:.9rem;
+    padding:12px 18px;cursor:pointer;
+  }
+  .btn-secondary:hover{border-color:var(--ink);}
+
+  .chart-cap{font-size:.76rem;color:var(--muted);text-align:center;font-weight:500;}
+
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;text-align:center;}
+
+  .qfill1{fill:var(--q1);} .qfill2{fill:var(--q2);} .qfill3{fill:var(--q3);} .qfill4{fill:var(--q4);}
+  .qdot{stroke:var(--surface);stroke-width:1.5;}
+  .qgrid{stroke:var(--line);}
+  .qaxis{stroke:var(--muted);}
+  .qframe{stroke:var(--line);fill:none;}
+  svg text.qlabel{fill:var(--muted);font-family:var(--font-body);font-weight:700;}
+</style>
+
+<div class="page"><div id="app"></div>
+<footer>Basado en la matriz de decisiones de Eisenhower. Tus respuestas se procesan solo en este navegador.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= Content ================= */
+  var QUADRANTS = {
+    1:{code:"C1",verb:"Hacer",when:"Urgente + importante",emoji:"⚡"},
+    2:{code:"C2",verb:"Decidir",when:"Importante, no urgente",emoji:"♟️"},
+    3:{code:"C3",verb:"Delegar",when:"Urgente, no importante",emoji:"🤝"},
+    4:{code:"C4",verb:"Eliminar",when:"Ni urgente ni importante",emoji:"🗑️"}
+  };
+
+  var QUESTIONS = [
+    {ctx:"Trabajo", icon:"💼", text:"Es lunes 8:00 a.m. Tu jefe te escribe que necesita un informe de cierre antes del mediodía, aunque el dato final todavía depende de otra área que no ha respondido. Llevas tres semanas posponiendo sentarte a definir los objetivos del equipo para el trimestre, un compañero te pide ayuda con una tarea que ya le explicaste la semana pasada, y tu celular no para de vibrar con un chat grupal sin nada importante.",
+     opts:[
+       {t:"Sigo insistiendo con la otra área para conseguir el dato y entregar el informe a tiempo.", q:1},
+       {t:"Aparto la primera hora del día para por fin definir los objetivos del trimestre, antes de que se acumule más.", q:2},
+       {t:"Le vuelvo a explicar a mi compañero lo que ya vimos la semana pasada.", q:3},
+       {t:"Silencio el chat, pero antes reviso qué dijeron por si me pierdo de algo.", q:4}
+     ]},
+    {ctx:"Trabajo", icon:"💼", text:"Un cliente importante amenaza con irse si no le resuelves hoy un error que, mirándolo bien, es menor y no afecta el resultado final del contrato. Tienes pendiente —sin fecha límite cercana— construir el plan de capacitación que evitaría que este tipo de errores vuelva a pasar, un compañero te pide que le imprimas unos documentos que él mismo podría imprimir, y en tu bandeja hay una cadena de correos de 'reenviar a todos' con chistes.",
+     opts:[
+       {t:"Le doy prioridad total a calmar al cliente y corregir el error, aunque sea menor.", q:1},
+       {t:"Aprovecho hoy mismo para esbozar el plan de capacitación que prevendría este tipo de casos.", q:2},
+       {t:"Le imprimo los documentos a mi compañero para no generar más fricción.", q:3},
+       {t:"Leo la cadena de correos con calma antes de borrarla.", q:4}
+     ]},
+    {ctx:"Trabajo", icon:"💼", text:"Faltan dos horas para la entrega de un proyecto que, si se retrasa, no tiene consecuencias graves más allá de una llamada de atención. Nunca has hecho el mapa de riesgos del área, algo que sí podría evitarte una crisis real más adelante; un compañero de otra área insiste en una reunión 'rápida' sobre un tema que no te compete pero que él considera urgente; y llegó el boletín interno con noticias generales.",
+     opts:[
+       {t:"Priorizo terminar la entrega, aunque el retraso no sea tan grave, porque ya está encima.", q:1},
+       {t:"Uso estas dos horas para avanzar en el mapa de riesgos, que de verdad puede evitarme un problema mayor.", q:2},
+       {t:"Acepto la reunión rápida de mi compañero, aunque no me compete directamente.", q:3},
+       {t:"Leo el boletín interno con calma antes de seguir con lo demás.", q:4}
+     ]},
+    {ctx:"Trabajo", icon:"💼", text:"Se cae el sistema y varios usuarios se quejan, aunque existe un procedimiento manual temporal que ya conocen y podrían usar mientras se soluciona. Tienes pendiente explorar una herramienta que podría ahorrarte horas de trabajo cada semana de aquí en adelante, un colega te pide revisar un formato sin ninguna urgencia real, y llega una invitación a un evento social del trabajo.",
+     opts:[
+       {t:"Me pongo a resolver la caída del sistema de inmediato, aunque exista el procedimiento manual.", q:1},
+       {t:"Aviso del procedimiento manual y aprovecho para explorar la herramienta que podría ahorrarme horas cada semana.", q:2},
+       {t:"Reviso el formato de mi colega, ya que me lo pidió primero.", q:3},
+       {t:"Miro los detalles del evento social mientras decido qué hacer.", q:4}
+     ]},
+    {ctx:"Trabajo", icon:"💼", text:"Tienes una presentación importante en media hora que aún no terminas, aunque el contenido central ya está listo y solo faltan detalles menores. Llevas meses sin sentarte, con calma, a mapear tus metas profesionales del año, un compañero te pide que le expliques —otra vez— algo que ya está documentado paso a paso, y hay chismes de oficina circulando en el grupo de WhatsApp.",
+     opts:[
+       {t:"Sigo puliendo los detalles menores de la presentación hasta el último minuto.", q:1},
+       {t:"Reviso rápido la presentación, confío en que el contenido central está bien, y aparto un momento para mis metas del año.", q:2},
+       {t:"Le explico de nuevo a mi compañero lo que ya está documentado.", q:3},
+       {t:"Entro a leer los mensajes del grupo de chismes.", q:4}
+     ]},
+    {ctx:"Trabajo", icon:"💼", text:"Recibes una queja formal de un cliente que, revisándola bien, tiene algo de razón pero no es una emergencia real: puede esperar hasta mañana sin consecuencias serias. Llevas meses sin organizar tu archivo digital, algo que te cuesta tiempo todos los días buscando documentos; alguien insiste en que le firmes hoy un documento que en realidad no es urgente; y aparece una notificación de una app de juegos.",
+     opts:[
+       {t:"Respondo la queja formal hoy mismo, aunque en el fondo pueda esperar hasta mañana.", q:1},
+       {t:"Confirmo que no es una emergencia real y, en cambio, avanzo en organizar mi archivo digital.", q:2},
+       {t:"Firmo el documento que me insisten, aunque no sea urgente.", q:3},
+       {t:"Reviso la notificación de la app de juegos antes de decidir qué hacer.", q:4}
+     ]},
+    {ctx:"Académico", icon:"🎓", text:"Tienes un examen mañana que vale poco de la nota final, pero aún no lo has estudiado. Llevas semanas sin avanzar en tu trabajo de grado, que sí define en gran parte tu futuro cercano; un compañero te pide que le resuelvas un ejercicio que, si lo intentara, podría resolver solo; y tienes una lista de videos recomendados esperando en el celular.",
+     opts:[
+       {t:"Me pongo a estudiar para el examen de mañana, aunque valga poco de la nota.", q:1},
+       {t:"Reviso rápido el tema del examen y dedico el resto del tiempo a avanzar en el trabajo de grado.", q:2},
+       {t:"Le resuelvo el ejercicio a mi compañero para que no se atrase.", q:3},
+       {t:"Veo algunos videos recomendados antes de decidir qué hacer.", q:4}
+     ]},
+    {ctx:"Académico", icon:"🎓", text:"Tu profesor te pide entregar un ensayo en dos horas, pero solo vale el 5% de la nota final. Sabes que deberías empezar ya a preparar tu próxima sustentación, que sí es determinante; un compañero de grupo te pide un archivo que ya tienes listo desde hace días; y llega la notificación de una serie que sigues.",
+     opts:[
+       {t:"Me concentro en terminar el ensayo que entrego en dos horas, sin importar que valga poco.", q:1},
+       {t:"Escribo el ensayo con lo justo y uso el resto del tiempo para empezar a preparar la sustentación.", q:2},
+       {t:"Le envío el archivo a mi compañero apenas me escribe.", q:3},
+       {t:"Reviso la notificación de la serie antes de ponerme a trabajar.", q:4}
+     ]},
+    {ctx:"Académico", icon:"🎓", text:"Descubres que un trabajo vence hoy y apenas lo empezaste, aunque el enunciado permite entregarlo tarde con una penalización pequeña y aceptable. Tienes pendiente —sin fecha cercana pero clave para entender todo el semestre— leer con calma la bibliografía base; un compañero te llama por algo que, pensándolo un poco, podría resolver solo; y tienes varias pestañas de redes sociales abiertas.",
+     opts:[
+       {t:"Me concentro en el trabajo que vence hoy, sin importar la penalización por entregarlo tarde.", q:1},
+       {t:"Asumo la pequeña penalización y uso el tiempo para leer la bibliografía base que sostiene el semestre.", q:2},
+       {t:"Atiendo la llamada de mi compañero y le ayudo a resolver lo suyo.", q:3},
+       {t:"Reviso las pestañas de redes sociales que tengo abiertas.", q:4}
+     ]},
+    {ctx:"Académico", icon:"🎓", text:"Tienes una exposición en una hora que aún no ensayas, aunque conoces bien el tema y probablemente te vaya bien igual. Sabes que deberías planear, con anticipación, el cronograma de estudio para el resto del semestre —algo que nunca haces y luego pagas caro—; un compañero te pide ayuda con algo que ya resolvió en clase; y ves memes que compartieron en el chat del curso.",
+     opts:[
+       {t:"Ensayo la exposición de la próxima hora, aunque probablemente me vaya bien sin hacerlo.", q:1},
+       {t:"Hago un repaso rápido de la exposición y uso el resto del tiempo para planear el cronograma del semestre.", q:2},
+       {t:"Ayudo a mi compañero con algo que ya resolvió en clase.", q:3},
+       {t:"Reviso los memes del chat del curso.", q:4}
+     ]},
+    {ctx:"Académico", icon:"🎓", text:"Tu tutor te pide corregir hoy mismo un error en tu proyecto de grado que, revisándolo con calma, no es tan grave como él lo describió. Llevas meses sabiendo que deberías mejorar tus hábitos de estudio a largo plazo, algo que te ahorraría varias de estas crisis de último momento; un compañero insiste en que revises algo que no te urge a ti; y aparece la notificación de un juego.",
+     opts:[
+       {t:"Corrijo el error hoy mismo, aunque al revisarlo no sea tan grave como parecía.", q:1},
+       {t:"Confirmo con calma que no es grave y aprovecho para empezar a mejorar mis hábitos de estudio a largo plazo.", q:2},
+       {t:"Reviso lo que insiste mi compañero, aunque no me urja a mí.", q:3},
+       {t:"Reviso la notificación del juego antes de decidir qué hacer.", q:4}
+     ]},
+    {ctx:"Académico", icon:"🎓", text:"Faltan pocas horas para el cierre de inscripción a un curso que te interesa, pero que no es indispensable para tu carrera. Sabes que deberías, sin prisa, empezar a construir una red de contactos académicos que sí te abrirá puertas a futuro; un compañero te pide tu opinión sobre algo que no te urge a ti; y llega un correo masivo de la universidad con información general.",
+     opts:[
+       {t:"Hago la inscripción antes de que cierre, aunque el curso no sea indispensable.", q:1},
+       {t:"Decido que el curso puede esperar a la próxima convocatoria y empiezo a construir mi red de contactos.", q:2},
+       {t:"Doy mi opinión a mi compañero sobre lo que me pregunta.", q:3},
+       {t:"Leo el correo masivo con calma antes de decidir qué hacer.", q:4}
+     ]}
+  ];
+
+  var ARCHETYPES = {
+    1:{name:"El Apagafuegos", emoji:"🧯", tag:"Predomina el Cuadrante 1 — Urgente e importante",
+      blurb:"Actúas rápido bajo presión y resuelves lo urgente sin dudarlo. El riesgo es vivir siempre ‘apagando incendios’ porque casi nunca alcanzas a prevenirlos.",
+      tips:[
+        "Bloquea al menos 30 minutos diarios para el Cuadrante 2 (importante, no urgente): así reduces cuántas cosas te llegan ya convertidas en emergencia.",
+        "Antes de reaccionar, pregúntate: ¿esto es urgente de verdad, o solo se siente urgente porque llegó tarde?",
+        "Revisa tu semana completa los domingos o lunes para detectar lo que se puede volver urgente si no lo atiendes a tiempo."
+      ]},
+    2:{name:"El Estratega", emoji:"♟️", tag:"Predomina el Cuadrante 2 — Importante, no urgente",
+      blurb:"Proteges tiempo para lo que de verdad importa antes de que se vuelva urgente. Es, casi textualmente, el cuadrante en el que Eisenhower decía que hay que vivir.",
+      tips:[
+        "Cuida no confundir ‘no urgente’ con ‘puede esperar para siempre’: ponle fecha a lo importante para que no se quede solo en la intención.",
+        "Cuando algo sí sea urgente e importante, no te sientas mal por soltar el plan: tu fortaleza es volver a planear rápido.",
+        "Comparte tu método con tu equipo o compañeros: la planeación se contagia mejor con el ejemplo que con el consejo."
+      ]},
+    3:{name:"El Complaciente", emoji:"🙋", tag:"Predomina el Cuadrante 3 — Urgente, no importante",
+      blurb:"Respondes rápido a lo que otros te piden, pero eso puede estarte costando tiempo para tus propias prioridades importantes.",
+      tips:[
+        "Antes de decir que sí, pregúntate: ¿esto es urgente para mí, o solo urgente para quien me lo pide?",
+        "Practica frases como ‘te ayudo después de esto que tengo pendiente’ en vez de soltar lo tuyo de inmediato.",
+        "Identifica qué tareas de otros puedes delegar de verdad —a un sistema, una plantilla o a la misma persona— en vez de asumirlas tú."
+      ]},
+    4:{name:"El Disperso", emoji:"🌀", tag:"Predomina el Cuadrante 4 — Ni urgente ni importante",
+      blurb:"Sueles aplazar lo que más importa con actividades de bajo valor. El tiempo se te escapa en distracciones antes de llegar a lo esencial.",
+      tips:[
+        "Identifica tus 2 o 3 ‘fugas de tiempo’ más frecuentes —redes, notificaciones, chats— y bloquéalas mientras trabajas en lo importante.",
+        "Empieza el día con la tarea más importante, no con la más fácil: así no le das tiempo a la distracción de ganar terreno.",
+        "Usa bloques cortos de 20 a 25 minutos enfocados en una sola tarea importante: es más fácil sostener el enfoque en tramos cortos."
+      ]},
+    mixed:{name:"El Camaleón", emoji:"🦎", tag:"Sin cuadrante dominante",
+      blurb:"Tus respuestas no muestran un patrón fijo: reaccionas distinto según la situación, más que según un hábito único.",
+      tips:[
+        "Tu flexibilidad es una fortaleza, pero revisa que no se te esté quedando sin cubrir, de forma sistemática, el Cuadrante 2 (planear lo importante).",
+        "Define un criterio simple y fijo para decidir prioridades —por ejemplo, evaluar siempre urgencia e importancia por separado— en vez de decidir cada vez desde cero.",
+        "Al final de la semana, revisa en qué cuadrante pasaste más tiempo real: te ayudará a ver si tu patrón cambia bajo presión."
+      ]}
+  };
+
+  /* ================= Utilities ================= */
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t=a[i]; a[i]=a[j]; a[j]=t;
+    }
+    return a;
+  }
+  function reducedMotion(){
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  /* ================= Chart ================= */
+  function quadrantChart(dots, compact){
+    var size = compact ? 160 : 264;
+    var margin = compact ? 6 : 34;
+    var plot = size - margin*2;
+    var half = plot/2;
+    var x0 = margin, y0 = margin;
+    var cx = margin + half, cy = margin + half;
+
+    var svg = '<svg viewBox="0 0 '+size+' '+size+'" width="100%" style="max-width:'+size+'px" role="img" aria-label="Matriz de Eisenhower con tus respuestas">';
+
+    var quads = [
+      {x:x0, y:y0, cls:"qfill1", emoji:QUADRANTS[1].emoji},
+      {x:cx, y:y0, cls:"qfill2", emoji:QUADRANTS[2].emoji},
+      {x:x0, y:cy, cls:"qfill3", emoji:QUADRANTS[3].emoji},
+      {x:cx, y:cy, cls:"qfill4", emoji:QUADRANTS[4].emoji}
+    ];
+    quads.forEach(function(q){
+      svg += '<rect x="'+q.x+'" y="'+q.y+'" width="'+half+'" height="'+half+'" class="'+q.cls+'" opacity="0.22"/>';
+    });
+    if(!compact){
+      quads.forEach(function(q){
+        svg += '<text x="'+(q.x+half/2)+'" y="'+(q.y+half/2+9)+'" font-size="'+(half*0.42)+'" text-anchor="middle" opacity="0.24">'+q.emoji+'</text>';
+      });
+    }
+
+    if(!compact){
+      var divisions = 4;
+      for(var i=1;i<divisions;i++){
+        var gx = x0 + (plot/divisions)*i;
+        var gy = y0 + (plot/divisions)*i;
+        svg += '<line x1="'+gx+'" y1="'+y0+'" x2="'+gx+'" y2="'+(y0+plot)+'" class="qgrid" stroke-width="1"/>';
+        svg += '<line x1="'+x0+'" y1="'+gy+'" x2="'+(x0+plot)+'" y2="'+gy+'" class="qgrid" stroke-width="1"/>';
+      }
+    }
+
+    svg += '<rect x="'+x0+'" y="'+y0+'" width="'+plot+'" height="'+plot+'" class="qframe" stroke-width="1.5"/>';
+    svg += '<line x1="'+cx+'" y1="'+y0+'" x2="'+cx+'" y2="'+(y0+plot)+'" class="qaxis" stroke-width="2"/>';
+    svg += '<line x1="'+x0+'" y1="'+cy+'" x2="'+(x0+plot)+'" y2="'+cy+'" class="qaxis" stroke-width="2"/>';
+
+    if(!compact){
+      svg += '<text class="qlabel" x="'+cx+'" y="'+(y0-14)+'" font-size="9" text-anchor="middle" letter-spacing="1">IMPORTANTE</text>';
+      svg += '<text class="qlabel" x="'+cx+'" y="'+(y0+plot+22)+'" font-size="9" text-anchor="middle" letter-spacing="1">NO IMPORTANTE</text>';
+      svg += '<text class="qlabel" x="'+(x0-10)+'" y="'+cy+'" font-size="9" text-anchor="middle" letter-spacing="1" transform="rotate(-90 '+(x0-10)+' '+cy+')">URGENTE</text>';
+      svg += '<text class="qlabel" x="'+(x0+plot+10)+'" y="'+cy+'" font-size="9" text-anchor="middle" letter-spacing="1" transform="rotate(90 '+(x0+plot+10)+' '+cy+')">NO URGENTE</text>';
+    }
+
+    var counts = {1:0,2:0,3:0,4:0};
+    var cellPad = half*0.16;
+    var cellPlot = half - cellPad*2;
+    var cols = 3;
+    var cellStep = cellPlot/(cols-1 || 1);
+    var r = compact ? 4.5 : 6.5;
+    dots.forEach(function(q){
+      var qi = counts[q]++;
+      var col = qi % cols;
+      var row = Math.floor(qi/cols);
+      var base = quads[q-1];
+      var dx = base.x + cellPad + col*cellStep;
+      var dy = base.y + cellPad + row*cellStep;
+      svg += '<circle cx="'+dx.toFixed(1)+'" cy="'+dy.toFixed(1)+'" r="'+r+'" class="qdot qfill'+q+'"/>';
+    });
+
+    svg += '</svg>';
+    return svg;
+  }
+
+  /* ================= State ================= */
+  var S = { phase:"intro", idx:0, answers:[], order:null };
+
+  function startQuiz(){
+    S = { phase:"quiz", idx:0, answers:[], order:QUESTIONS.map(function(q){ return shuffle(q.opts); }) };
+    render();
+  }
+
+  function pick(qValue, btnEl, wrapEl){
+    if(wrapEl.dataset.locked) return;
+    wrapEl.dataset.locked = "1";
+    Array.prototype.forEach.call(wrapEl.querySelectorAll(".opt"), function(b){ b.disabled = true; });
+    btnEl.classList.add("picked");
+    S.answers.push(qValue);
+    var delay = reducedMotion() ? 120 : 380;
+    setTimeout(function(){
+      S.idx++;
+      if(S.idx >= QUESTIONS.length){ S.phase = "results"; }
+      render();
+    }, delay);
+  }
+
+  function archetypeFor(answers){
+    var counts = {1:0,2:0,3:0,4:0};
+    answers.forEach(function(q){ counts[q]++; });
+    var entries = Object.keys(counts).map(function(k){ return {q:k, n:counts[k]}; }).sort(function(a,b){ return b.n-a.n; });
+    var top = entries[0], second = entries[1];
+    var key = (top.n>=5 && (top.n-second.n)>=2) ? top.q : "mixed";
+    return { key:key, counts:counts, archetype:ARCHETYPES[key] };
+  }
+
+  /* ================= Render ================= */
+  var app = document.getElementById("app");
+
+  function render(){
+    if(S.phase==="intro") return renderIntro();
+    if(S.phase==="quiz") return renderQuiz();
+    return renderResults();
+  }
+
+  function renderIntro(){
+    app.innerHTML =
+      '<div class="intro">'+
+        '<div class="hero">'+
+          '<span class="eyebrow">Autodiagnóstico · 12 situaciones</span>'+
+          '<h1>Tu Estilo de<br>Prioridades</h1>'+
+          '<p class="lead">Un test con situaciones reales de trabajo y de estudio —con sus propios matices y trampas— para descubrir qué cuadrante de la matriz de Eisenhower domina tu forma de decidir qué hacer primero.</p>'+
+        '</div>'+
+        '<div class="hero-chart-wrap">'+
+          quadrantChart([], false)+
+          '<p class="quote">“Lo importante rara vez es urgente, y lo urgente rara vez es importante.”<span>Dwight D. Eisenhower</span></p>'+
+        '</div>'+
+        '<div class="quad-legend">'+
+          '<div class="quad-card c1"><span class="qemoji">'+QUADRANTS[1].emoji+'</span><div><div class="qcode">C1 · '+QUADRANTS[1].when+'</div><div class="qverb">Hacer</div><div class="qwhen">Crisis, plazos que vencen hoy.</div></div></div>'+
+          '<div class="quad-card c2"><span class="qemoji">'+QUADRANTS[2].emoji+'</span><div><div class="qcode">C2 · '+QUADRANTS[2].when+'</div><div class="qverb">Decidir</div><div class="qwhen">Planear, prevenir, desarrollarte.</div></div></div>'+
+          '<div class="quad-card c3"><span class="qemoji">'+QUADRANTS[3].emoji+'</span><div><div class="qcode">C3 · '+QUADRANTS[3].when+'</div><div class="qverb">Delegar</div><div class="qwhen">Interrupciones, pedidos ajenos.</div></div></div>'+
+          '<div class="quad-card c4"><span class="qemoji">'+QUADRANTS[4].emoji+'</span><div><div class="qcode">C4 · '+QUADRANTS[4].when+'</div><div class="qverb">Eliminar</div><div class="qwhen">Relleno, distracción, ruido.</div></div></div>'+
+        '</div>'+
+        '<div class="how-it-works">'+
+          '<h2>Cómo funciona</h2>'+
+          '<p>Vas a ver 12 situaciones cotidianas —de trabajo y de estudio— con cuatro acciones posibles cada una. Varias tienen un matiz: algo que parece urgente y en realidad no lo es tanto, o al revés. Elige la que harías primero, de instinto, no la que ‘deberías’ elegir. Al final verás qué cuadrante domina tus decisiones y consejos concretos para equilibrarlo.</p>'+
+        '</div>'+
+        '<button class="start-btn" type="button" id="startBtn">Empezar el test</button>'+
+      '</div>';
+    document.getElementById("startBtn").addEventListener("click", startQuiz);
+  }
+
+  function renderQuiz(){
+    var q = QUESTIONS[S.idx];
+    var opts = S.order[S.idx];
+    var pct = Math.round((S.idx/QUESTIONS.length)*100);
+    var optsHtml = opts.map(function(o){
+      return '<button type="button" class="opt" data-q="'+o.q+'">'+o.t+'</button>';
+    }).join("");
+    app.innerHTML =
+      '<div class="quiz">'+
+        '<div class="quiz-head">'+
+          '<div>'+
+            '<div class="quiz-progress">Situación <b>'+(S.idx+1)+'</b> de <b>'+QUESTIONS.length+'</b></div>'+
+            '<div class="progress-bar"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
+          '</div>'+
+          quadrantChart(S.answers, true)+
+        '</div>'+
+        '<div class="q-ctx">'+q.icon+' '+q.ctx+'</div>'+
+        '<p class="q-text">'+q.text+'</p>'+
+        '<div class="opts" id="optsWrap">'+optsHtml+'</div>'+
+      '</div>';
+    var wrap = document.getElementById("optsWrap");
+    Array.prototype.forEach.call(wrap.querySelectorAll(".opt"), function(btn){
+      btn.addEventListener("click", function(){
+        pick(parseInt(btn.getAttribute("data-q"),10), btn, wrap);
+      });
+    });
+  }
+
+  function renderResults(){
+    var result = archetypeFor(S.answers);
+    var a = result.archetype;
+    var headCls = result.key==="mixed" ? "cmixed" : ("c"+result.key);
+    var tagColor = result.key==="mixed" ? "var(--muted)" : ("var(--q"+result.key+")");
+    var tipsHtml = a.tips.map(function(t){ return '<li>'+t+'</li>'; }).join("");
+    var order = [1,2,3,4];
+    var tallyHtml = order.map(function(q){
+      var n = result.counts[q];
+      var pct = Math.round((n/QUESTIONS.length)*100);
+      return '<div class="tally-row">'+
+        '<div class="tally-label">'+QUADRANTS[q].emoji+' C'+q+' · '+QUADRANTS[q].verb+'</div>'+
+        '<div class="tally-track"><div class="tally-fill c'+q+'" style="width:'+pct+'%"></div></div>'+
+        '<div class="tally-n">'+n+'/12</div>'+
+      '</div>';
+    }).join("");
+
+    app.innerHTML =
+      '<div class="results">'+
+        '<div class="result-head '+headCls+'">'+
+          '<span class="result-emoji">'+a.emoji+'</span>'+
+          '<span class="result-tag" style="color:'+tagColor+'">'+a.tag+'</span>'+
+          '<h2 class="result-name">'+a.name+'</h2>'+
+          '<p class="result-blurb">'+a.blurb+'</p>'+
+        '</div>'+
+        '<div class="hero-chart-wrap">'+
+          quadrantChart(S.answers, false)+
+          '<p class="chart-cap">Cada punto es una de tus 12 respuestas.</p>'+
+        '</div>'+
+        '<div class="tally">'+tallyHtml+'</div>'+
+        '<div class="tips-box">'+
+          '<span class="eyebrow">Consejos para tu estilo</span>'+
+          '<ul class="tips">'+tipsHtml+'</ul>'+
+        '</div>'+
+        '<div class="result-actions">'+
+          '<button class="start-btn" type="button" id="retryBtn">Repetir el test</button>'+
+        '</div>'+
+      '</div>';
+    document.getElementById("retryBtn").addEventListener("click", startQuiz);
+  }
+
+  /* ================= Init ================= */
+  render();
+})();
+</script>
