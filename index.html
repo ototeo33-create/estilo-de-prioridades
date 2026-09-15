@@ -13,10 +13,10 @@
     --muted:#8A7355;
     --line:#E3CFA8;
     --shadow:rgba(43,29,18,0.18);
-    --q1:#C7371F;
-    --q2:#BD8B0B;
-    --q3:#D9823C;
-    --q4:#9C8168;
+    --q1:#E4362A;
+    --q2:#2F9E5B;
+    --q3:#F0B429;
+    --q4:#3B6FD6;
     --font-display:'Exo 2',system-ui,sans-serif;
     --font-body:'Exo 2',-apple-system,'Segoe UI',system-ui,sans-serif;
   }
@@ -24,13 +24,13 @@
     :root:not([data-theme="light"]){
       --paper:#1E140C; --surface:#2A1D12; --surface-2:#3A2A1A; --ink:#F5E8D6;
       --muted:#C4A883; --line:#4A3623; --shadow:rgba(0,0,0,0.5);
-      --q1:#E8664A; --q2:#E0B23A; --q3:#E89A66; --q4:#BBA083;
+      --q1:#FF5C46; --q2:#4CC98A; --q3:#FFCB4D; --q4:#6C93E8;
     }
   }
   :root[data-theme="dark"]{
     --paper:#1E140C; --surface:#2A1D12; --surface-2:#3A2A1A; --ink:#F5E8D6;
     --muted:#C4A883; --line:#4A3623; --shadow:rgba(0,0,0,0.5);
-    --q1:#E8664A; --q2:#E0B23A; --q3:#E89A66; --q4:#BBA083;
+    --q1:#FF5C46; --q2:#4CC98A; --q3:#FFCB4D; --q4:#6C93E8;
   }
 
   *{box-sizing:border-box;}
@@ -43,18 +43,41 @@
   .page{max-width:660px;margin:0 auto;padding:30px 20px 70px;}
   button{font-family:inherit;}
   a{color:inherit;}
-  button:focus-visible, .opt:focus-visible{outline:3px solid var(--q2);outline-offset:2px;}
+  button:focus-visible, .opt:focus-visible{outline:3px solid var(--q4);outline-offset:2px;}
   [hidden]{display:none !important;}
+
+  @media (prefers-reduced-motion: no-preference){
+    .quiz{animation:slideIn .35s ease both;}
+    .result-emoji{animation:emojiPop .55s cubic-bezier(.34,1.56,.64,1) both;}
+    .qdot{animation:dotPop .38s cubic-bezier(.34,1.56,.64,1) both;transform-box:fill-box;transform-origin:center;}
+    .heroGlow{animation:glowPulse 6s ease-in-out infinite;}
+    .opt{transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;}
+    .opt:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 14px var(--shadow);}
+    .tally-fill{transition:width .8s cubic-bezier(.22,1,.36,1);}
+  }
+  @keyframes slideIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes emojiPop{0%{opacity:0;transform:scale(.4) rotate(-8deg);}70%{transform:scale(1.12) rotate(3deg);}100%{opacity:1;transform:scale(1) rotate(0);}}
+  @keyframes dotPop{from{opacity:0;transform:scale(0);}to{opacity:1;transform:scale(1);}}
+  @keyframes glowPulse{0%,100%{opacity:1;}50%{opacity:.6;}}
 
   .eyebrow{font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
 
   /* ---------- Intro ---------- */
   .intro{display:flex;flex-direction:column;gap:28px;}
   .hero{
-    background:radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--q1) 16%, transparent), transparent 60%),
-               radial-gradient(circle at 100% 20%, color-mix(in srgb, var(--q3) 18%, transparent), transparent 55%);
-    padding:6px 0 0;
+    position:relative;padding:6px 0 0;overflow:hidden;
   }
+  .hero::before{
+    content:"";position:absolute;inset:-40px -20px auto auto;width:260px;height:260px;
+    background:radial-gradient(circle, color-mix(in srgb, var(--q1) 30%, transparent), transparent 70%);
+    z-index:-1;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto auto -60px -40px;width:240px;height:240px;
+    background:radial-gradient(circle, color-mix(in srgb, var(--q4) 26%, transparent), transparent 70%);
+    z-index:-1;
+  }
+  .hero.heroGlow::before, .hero.heroGlow::after{animation:glowPulse 7s ease-in-out infinite;}
   .intro h1{font-size:clamp(2.4rem,7.5vw,3.5rem);font-weight:900;line-height:.98;letter-spacing:-.01em;margin-top:6px;}
   .intro .lead{color:var(--muted);font-size:1.05rem;max-width:52ch;margin:10px 0 0;}
 
@@ -76,10 +99,10 @@
   .quad-card .qcode{font-weight:700;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;}
   .quad-card .qverb{font-family:var(--font-display);font-weight:800;font-size:1.25rem;line-height:1.05;margin-top:2px;}
   .quad-card .qwhen{font-size:.8rem;color:var(--muted);margin-top:3px;}
-  .quad-card.c1{background:color-mix(in srgb, var(--q1) 12%, var(--surface));} .quad-card.c1 .qcode{color:var(--q1);}
-  .quad-card.c2{background:color-mix(in srgb, var(--q2) 12%, var(--surface));} .quad-card.c2 .qcode{color:var(--q2);}
-  .quad-card.c3{background:color-mix(in srgb, var(--q3) 12%, var(--surface));} .quad-card.c3 .qcode{color:var(--q3);}
-  .quad-card.c4{background:color-mix(in srgb, var(--q4) 16%, var(--surface));} .quad-card.c4 .qcode{color:var(--q4);}
+  .quad-card.c1{background:color-mix(in srgb, var(--q1) 15%, var(--surface));} .quad-card.c1 .qcode{color:var(--q1);}
+  .quad-card.c2{background:color-mix(in srgb, var(--q2) 15%, var(--surface));} .quad-card.c2 .qcode{color:var(--q2);}
+  .quad-card.c3{background:color-mix(in srgb, var(--q3) 18%, var(--surface));} .quad-card.c3 .qcode{color:var(--q3);}
+  .quad-card.c4{background:color-mix(in srgb, var(--q4) 15%, var(--surface));} .quad-card.c4 .qcode{color:var(--q4);}
 
   .how-it-works{display:flex;flex-direction:column;gap:6px;}
   .how-it-works h2{font-size:1.4rem;font-weight:800;}
@@ -121,21 +144,21 @@
     text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;
     padding:26px 20px;border:1px solid var(--line);
   }
-  .result-head.c1{background:color-mix(in srgb, var(--q1) 14%, var(--surface));}
-  .result-head.c2{background:color-mix(in srgb, var(--q2) 14%, var(--surface));}
-  .result-head.c3{background:color-mix(in srgb, var(--q3) 14%, var(--surface));}
-  .result-head.c4{background:color-mix(in srgb, var(--q4) 18%, var(--surface));}
-  .result-head.cmixed{background:linear-gradient(90deg, color-mix(in srgb, var(--q1) 10%, var(--surface)), color-mix(in srgb, var(--q2) 10%, var(--surface)), color-mix(in srgb, var(--q3) 10%, var(--surface)), color-mix(in srgb, var(--q4) 10%, var(--surface)));}
+  .result-head.c1{background:color-mix(in srgb, var(--q1) 16%, var(--surface));}
+  .result-head.c2{background:color-mix(in srgb, var(--q2) 16%, var(--surface));}
+  .result-head.c3{background:color-mix(in srgb, var(--q3) 18%, var(--surface));}
+  .result-head.c4{background:color-mix(in srgb, var(--q4) 16%, var(--surface));}
+  .result-head.cmixed{background:linear-gradient(90deg, color-mix(in srgb, var(--q1) 11%, var(--surface)), color-mix(in srgb, var(--q2) 11%, var(--surface)), color-mix(in srgb, var(--q3) 11%, var(--surface)), color-mix(in srgb, var(--q4) 11%, var(--surface)));}
   .result-emoji{font-size:2.6rem;line-height:1;}
   .result-tag{font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;}
   .result-name{font-size:clamp(2.1rem,7vw,3rem);font-weight:900;line-height:1;}
   .result-blurb{color:var(--muted);max-width:48ch;font-size:1rem;margin:4px 0 0;}
 
   .tally{display:flex;flex-direction:column;gap:8px;}
-  .tally-row{display:grid;grid-template-columns:120px 1fr 40px;align-items:center;gap:10px;}
+  .tally-row{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:10px;}
   .tally-label{font-size:.74rem;font-weight:700;letter-spacing:.01em;display:flex;align-items:center;gap:6px;}
   .tally-track{height:10px;background:var(--surface-2);position:relative;}
-  .tally-fill{height:100%;}
+  .tally-fill{height:100%;width:0%;}
   .tally-fill.c1{background:var(--q1);} .tally-fill.c2{background:var(--q2);}
   .tally-fill.c3{background:var(--q3);} .tally-fill.c4{background:var(--q4);}
   .tally-n{font-weight:600;font-size:.82rem;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);}
@@ -172,6 +195,8 @@
 <script>
 (function(){
   "use strict";
+
+  var TOTAL_Q = 20;
 
   /* ================= Content ================= */
   var QUADRANTS = {
@@ -224,6 +249,34 @@
        {t:"Firmo el documento que me insisten, aunque no sea urgente.", q:3},
        {t:"Reviso la notificación de la app de juegos antes de decidir qué hacer.", q:4}
      ]},
+    {ctx:"Trabajo", icon:"💼", text:"Un proveedor te escribe furioso porque un pago se retrasó, aunque revisando el contrato tienes cinco días hábiles más de margen antes de que aplique cualquier penalización. Llevas meses queriendo automatizar un reporte que te quita dos horas cada semana, un compañero te pide 'cinco minuticos' para explicarle algo que ya está en el manual del cargo, y en tu celular hay un descuento por tiempo limitado en una tienda que sigues.",
+     opts:[
+       {t:"Le respondo al proveedor de inmediato para tranquilizarlo, aunque todavía tengo margen de días.", q:1},
+       {t:"Le explico al proveedor con calma que hay margen, y uso el tiempo para avanzar en automatizar el reporte semanal.", q:2},
+       {t:"Le doy los 'cinco minuticos' a mi compañero y le explico lo que ya está en el manual.", q:3},
+       {t:"Reviso el descuento por tiempo limitado antes de que se acabe.", q:4}
+     ]},
+    {ctx:"Trabajo", icon:"💼", text:"Te enteras de que en la auditoría de la próxima semana van a revisar justo el proceso que menos dominas, y aún no te has preparado. Hay una tarea del día a día que 'siempre se hace así', aunque tú sospechas que ya no tiene sentido y merece revisarse con calma; tu jefe te pide, sin apuro, tu opinión sobre un tema que no te compromete directamente; y hay una notificación de un video viral que te compartieron.",
+     opts:[
+       {t:"Me pongo a estudiar a fondo el proceso que van a auditar la próxima semana.", q:1},
+       {t:"Aparto tiempo para revisar con calma si esa tarea del día a día todavía tiene sentido, antes de que se convierta en un problema.", q:2},
+       {t:"Le doy mi opinión a mi jefe sobre el tema que me pregunta, aunque no me compromete.", q:3},
+       {t:"Veo el video viral que me compartieron.", q:4}
+     ]},
+    {ctx:"Trabajo", icon:"💼", text:"Un compañero te pide, con cara de angustia, que le ayudes a terminar algo 'urgentísimo' que en realidad lleva semanas sabiendo que tenía que entregar hoy. Tienes pendiente, sin presión inmediata, aprender a usar una herramienta que te ahorraría bastante tiempo de aquí a fin de año; hay una tarea que en teoría es tuya pero que llevas evitando porque no te gusta —y que hoy sí vence—; y llegó una invitación a almorzar con el equipo.",
+     opts:[
+       {t:"Me concentro en la tarea que hoy vence y que llevo evitando, aunque no me guste.", q:1},
+       {t:"Aparto un bloque de tiempo para empezar a aprender la herramienta que me ahorraría horas más adelante.", q:2},
+       {t:"Ayudo a mi compañero con lo suyo, aunque él lo dejó para último momento.", q:3},
+       {t:"Acepto la invitación a almorzar con el equipo antes de decidir qué hacer.", q:4}
+     ]},
+    {ctx:"Trabajo", icon:"💼", text:"Te llega un correo marcado como 'urgente' de un área que, históricamente, marca todo como urgente aunque casi nunca lo es. Sabes que deberías empezar a documentar un proceso clave antes de que la única persona que lo conoce se vaya de vacaciones —en dos semanas—; un compañero te pide que revises un archivo que ya revisaste ayer, 'solo para confirmar'; y hay una encuesta interna de clima laboral esperando respuesta.",
+     opts:[
+       {t:"Reviso el correo 'urgente' de inmediato, tal como está marcado.", q:1},
+       {t:"Reviso rápido el correo para descartar que sea real, y uso el tiempo para empezar a documentar el proceso clave.", q:2},
+       {t:"Le confirmo a mi compañero el archivo que ya revisé ayer.", q:3},
+       {t:"Contesto la encuesta interna de clima laboral.", q:4}
+     ]},
     {ctx:"Académico", icon:"🎓", text:"Tienes un examen mañana que vale poco de la nota final, pero aún no lo has estudiado. Llevas semanas sin avanzar en tu trabajo de grado, que sí define en gran parte tu futuro cercano; un compañero te pide que le resuelvas un ejercicio que, si lo intentara, podría resolver solo; y tienes una lista de videos recomendados esperando en el celular.",
      opts:[
        {t:"Me pongo a estudiar para el examen de mañana, aunque valga poco de la nota.", q:1},
@@ -265,6 +318,34 @@
        {t:"Decido que el curso puede esperar a la próxima convocatoria y empiezo a construir mi red de contactos.", q:2},
        {t:"Doy mi opinión a mi compañero sobre lo que me pregunta.", q:3},
        {t:"Leo el correo masivo con calma antes de decidir qué hacer.", q:4}
+     ]},
+    {ctx:"Académico", icon:"🎓", text:"Un compañero de grupo te escribe en pánico porque 'se nos vence el trabajo hoy', aunque revisando el correo del profesor te das cuenta de que la fecha real es la próxima semana. Tienes pendiente, sin apuro inmediato, ponerte al día con las lecturas que se te acumularon desde hace un mes; otro compañero te pide que le prestes tus apuntes de una clase a la que faltó por decisión propia; y hay una oferta de un curso online con descuento solo por hoy.",
+     opts:[
+       {t:"Me pongo a trabajar de inmediato en el trabajo grupal, como si de verdad se venciera hoy.", q:1},
+       {t:"Confirmo la fecha real con el profesor y uso el tiempo para ponerme al día con las lecturas atrasadas.", q:2},
+       {t:"Le presto mis apuntes al compañero que faltó por decisión propia.", q:3},
+       {t:"Reviso la oferta del curso online antes de que se acabe el descuento.", q:4}
+     ]},
+    {ctx:"Académico", icon:"🎓", text:"Tu profesor cambia la fecha de un parcial para mañana, aunque anuncia que va a valer la mitad de lo que pensabas. Llevas semanas queriendo mejorar tu técnica de estudio —tomar mejores apuntes, organizar mejor el tiempo— porque sientes que estudias mucho y rindes poco; un compañero te pide ayuda con un tema que ya dominas y que a ti no te suma nada repasar; y ves que hay una maratón de una serie nueva disponible.",
+     opts:[
+       {t:"Me pongo a estudiar de inmediato para el parcial de mañana, sin importar que valga menos.", q:1},
+       {t:"Estudio lo esencial para el parcial y aprovecho para empezar a mejorar mi técnica de estudio.", q:2},
+       {t:"Ayudo a mi compañero con el tema que ya domino.", q:3},
+       {t:"Veo un par de capítulos de la serie nueva antes de ponerme a estudiar.", q:4}
+     ]},
+    {ctx:"Académico", icon:"🎓", text:"Un compañero de tu semillero de investigación te escribe que 'necesita' tu parte del artículo hoy, aunque la fecha real de entrega a la revista es en tres semanas. Sabes que deberías, sin presión por ahora, empezar a prepararte para el examen de admisión a posgrado que presentarás en unos meses; alguien de otro grupo te pide opinión sobre un tema que no tiene nada que ver contigo; y llega la notificación de un nuevo capítulo de tu serie favorita.",
+     opts:[
+       {t:"Le envío mi parte del artículo hoy mismo, tal como me lo pidieron.", q:1},
+       {t:"Confirmo con calma que hay tres semanas de margen y empiezo a prepararme para el examen de admisión.", q:2},
+       {t:"Le doy mi opinión a la persona del otro grupo sobre un tema que no tiene que ver conmigo.", q:3},
+       {t:"Reviso el nuevo capítulo que subieron.", q:4}
+     ]},
+    {ctx:"Académico", icon:"🎓", text:"Te avisan que hay cupo limitado para un taller extracurricular que cierra inscripciones en un par de horas, aunque no es requisito para tu carrera ni suma créditos. Sabes que deberías, sin ninguna prisa, empezar a armar tu portafolio o proyecto final —algo que sí pesa para tu futuro—; un compañero de clase insiste en que le des tu opinión sobre un ejercicio que no te compete calificar; y hay una notificación de un juego móvil que instalaste hace poco.",
+     opts:[
+       {t:"Me inscribo al taller antes de que se cierre el cupo, aunque no sea un requisito.", q:1},
+       {t:"Dejo pasar el taller y uso el tiempo para empezar a armar mi portafolio o proyecto final.", q:2},
+       {t:"Le doy mi opinión a mi compañero sobre el ejercicio que no me compete calificar.", q:3},
+       {t:"Reviso la notificación del juego móvil.", q:4}
      ]}
   ];
 
@@ -331,17 +412,17 @@
     var svg = '<svg viewBox="0 0 '+size+' '+size+'" width="100%" style="max-width:'+size+'px" role="img" aria-label="Matriz de Eisenhower con tus respuestas">';
 
     var quads = [
-      {x:x0, y:y0, cls:"qfill1", emoji:QUADRANTS[1].emoji},
-      {x:cx, y:y0, cls:"qfill2", emoji:QUADRANTS[2].emoji},
-      {x:x0, y:cy, cls:"qfill3", emoji:QUADRANTS[3].emoji},
-      {x:cx, y:cy, cls:"qfill4", emoji:QUADRANTS[4].emoji}
+      {x:x0, y:y0, cls:"qfill1", emoji:QUADRANTS[1].emoji, q:1},
+      {x:cx, y:y0, cls:"qfill2", emoji:QUADRANTS[2].emoji, q:2},
+      {x:x0, y:cy, cls:"qfill3", emoji:QUADRANTS[3].emoji, q:3},
+      {x:cx, y:cy, cls:"qfill4", emoji:QUADRANTS[4].emoji, q:4}
     ];
     quads.forEach(function(q){
-      svg += '<rect x="'+q.x+'" y="'+q.y+'" width="'+half+'" height="'+half+'" class="'+q.cls+'" opacity="0.22"/>';
+      svg += '<rect x="'+q.x+'" y="'+q.y+'" width="'+half+'" height="'+half+'" class="'+q.cls+'" opacity="0.24"/>';
     });
     if(!compact){
       quads.forEach(function(q){
-        svg += '<text x="'+(q.x+half/2)+'" y="'+(q.y+half/2+9)+'" font-size="'+(half*0.42)+'" text-anchor="middle" opacity="0.24">'+q.emoji+'</text>';
+        svg += '<text x="'+(q.x+half/2)+'" y="'+(q.y+half/2+9)+'" font-size="'+(half*0.42)+'" text-anchor="middle" opacity="0.22">'+q.emoji+'</text>';
       });
     }
 
@@ -366,14 +447,17 @@
       svg += '<text class="qlabel" x="'+(x0+plot+10)+'" y="'+cy+'" font-size="9" text-anchor="middle" letter-spacing="1" transform="rotate(90 '+(x0+plot+10)+' '+cy+')">NO URGENTE</text>';
     }
 
-    var counts = {1:0,2:0,3:0,4:0};
-    var cellPad = half*0.16;
+    var totals = {1:0,2:0,3:0,4:0};
+    dots.forEach(function(q){ totals[q]++; });
+    var cellPad = half*0.14;
     var cellPlot = half - cellPad*2;
-    var cols = 3;
-    var cellStep = cellPlot/(cols-1 || 1);
-    var r = compact ? 4.5 : 6.5;
+    var running = {1:0,2:0,3:0,4:0};
     dots.forEach(function(q){
-      var qi = counts[q]++;
+      var count = totals[q];
+      var cols = Math.max(3, Math.ceil(Math.sqrt(count)));
+      var cellStep = cellPlot/(cols-1 || 1);
+      var r = compact ? 4.5 : (cols>=5 ? 5 : 6.5);
+      var qi = running[q]++;
       var col = qi % cols;
       var row = Math.floor(qi/cols);
       var base = quads[q-1];
@@ -413,7 +497,7 @@
     answers.forEach(function(q){ counts[q]++; });
     var entries = Object.keys(counts).map(function(k){ return {q:k, n:counts[k]}; }).sort(function(a,b){ return b.n-a.n; });
     var top = entries[0], second = entries[1];
-    var key = (top.n>=5 && (top.n-second.n)>=2) ? top.q : "mixed";
+    var key = (top.n>=8 && (top.n-second.n)>=3) ? top.q : "mixed";
     return { key:key, counts:counts, archetype:ARCHETYPES[key] };
   }
 
@@ -429,8 +513,8 @@
   function renderIntro(){
     app.innerHTML =
       '<div class="intro">'+
-        '<div class="hero">'+
-          '<span class="eyebrow">Autodiagnóstico · 12 situaciones</span>'+
+        '<div class="hero heroGlow">'+
+          '<span class="eyebrow">Autodiagnóstico · '+QUESTIONS.length+' situaciones</span>'+
           '<h1>Tu Estilo de<br>Prioridades</h1>'+
           '<p class="lead">Un test con situaciones reales de trabajo y de estudio —con sus propios matices y trampas— para descubrir qué cuadrante de la matriz de Eisenhower domina tu forma de decidir qué hacer primero.</p>'+
         '</div>'+
@@ -446,7 +530,7 @@
         '</div>'+
         '<div class="how-it-works">'+
           '<h2>Cómo funciona</h2>'+
-          '<p>Vas a ver 12 situaciones cotidianas —de trabajo y de estudio— con cuatro acciones posibles cada una. Varias tienen un matiz: algo que parece urgente y en realidad no lo es tanto, o al revés. Elige la que harías primero, de instinto, no la que ‘deberías’ elegir. Al final verás qué cuadrante domina tus decisiones y consejos concretos para equilibrarlo.</p>'+
+          '<p>Vas a ver '+QUESTIONS.length+' situaciones cotidianas —de trabajo y de estudio— con cuatro acciones posibles cada una. Varias tienen un matiz: algo que parece urgente y en realidad no lo es tanto, o al revés. Elige la que harías primero, de instinto, no la que ‘deberías’ elegir. Al final verás qué cuadrante domina tus decisiones y consejos concretos para equilibrarlo.</p>'+
         '</div>'+
         '<button class="start-btn" type="button" id="startBtn">Empezar el test</button>'+
       '</div>';
@@ -493,8 +577,8 @@
       var pct = Math.round((n/QUESTIONS.length)*100);
       return '<div class="tally-row">'+
         '<div class="tally-label">'+QUADRANTS[q].emoji+' C'+q+' · '+QUADRANTS[q].verb+'</div>'+
-        '<div class="tally-track"><div class="tally-fill c'+q+'" style="width:'+pct+'%"></div></div>'+
-        '<div class="tally-n">'+n+'/12</div>'+
+        '<div class="tally-track"><div class="tally-fill c'+q+'" data-target="'+pct+'"></div></div>'+
+        '<div class="tally-n">'+n+'/'+QUESTIONS.length+'</div>'+
       '</div>';
     }).join("");
 
@@ -508,7 +592,7 @@
         '</div>'+
         '<div class="hero-chart-wrap">'+
           quadrantChart(S.answers, false)+
-          '<p class="chart-cap">Cada punto es una de tus 12 respuestas.</p>'+
+          '<p class="chart-cap">Cada punto es una de tus '+QUESTIONS.length+' respuestas.</p>'+
         '</div>'+
         '<div class="tally">'+tallyHtml+'</div>'+
         '<div class="tips-box">'+
@@ -520,6 +604,13 @@
         '</div>'+
       '</div>';
     document.getElementById("retryBtn").addEventListener("click", startQuiz);
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        Array.prototype.forEach.call(document.querySelectorAll(".tally-fill"), function(el){
+          el.style.width = el.getAttribute("data-target")+"%";
+        });
+      });
+    });
   }
 
   /* ================= Init ================= */
