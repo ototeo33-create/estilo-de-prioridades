@@ -1,211 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tu Estilo de Prioridades</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800;900&display=swap">
 <style>
   :root{
-    --paper:#FAF1E4;
-    --surface:#FFFBF4;
-    --surface-2:#F1E2C8;
-    --ink:#2B1D12;
-    --muted:#8A7355;
-    --line:#E3CFA8;
-    --shadow:rgba(43,29,18,0.18);
-    --q1:#E4362A;
-    --q2:#2F9E5B;
-    --q3:#F0B429;
-    --q4:#3B6FD6;
-    --font-display:'Exo 2',system-ui,sans-serif;
-    --font-body:'Exo 2',-apple-system,'Segoe UI',system-ui,sans-serif;
+    --paper:#FAF1E4; --surface:#FFFBF4; --surface-2:#F1E2C8; --ink:#2B1D12; --muted:#7A6449; --line:#E3CFA8; --shadow:rgba(43,29,18,.16);
+    --q1:#E4362A; --q2:#238A4C; --q3:#C98A00; --q4:#3B6FD6; --f1:#FF6B5E; --f2:#4CCB84; --f3:#FFC83D; --f4:#6F9CFF;
+    --hero1:#2B1D12; --hero2:#5A2E1C; --heroink:#FFF6E8; color-scheme:light;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --paper:#1E140C; --surface:#2A1D12; --surface-2:#3A2A1A; --ink:#F5E8D6;
-      --muted:#C4A883; --line:#4A3623; --shadow:rgba(0,0,0,0.5);
-      --q1:#FF5C46; --q2:#4CC98A; --q3:#FFCB4D; --q4:#6C93E8;
+      --paper:#1B120B; --surface:#2A1D12; --surface-2:#3B2B1B; --ink:#F7EBD9; --muted:#CBB08B; --line:#4D3925; --shadow:rgba(0,0,0,.5);
+      --q1:#FF7A68; --q2:#58D395; --q3:#FFCE55; --q4:#8AAEFF; --hero1:#3A2415; --hero2:#6B3420; --heroink:#FFF6E8; color-scheme:dark;
     }
   }
-  :root[data-theme="dark"]{
-    --paper:#1E140C; --surface:#2A1D12; --surface-2:#3A2A1A; --ink:#F5E8D6;
-    --muted:#C4A883; --line:#4A3623; --shadow:rgba(0,0,0,0.5);
-    --q1:#FF5C46; --q2:#4CC98A; --q3:#FFCB4D; --q4:#6C93E8;
-  }
-
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
-  body{
-    background:var(--paper);color:var(--ink);font-family:var(--font-body);
-    line-height:1.55;-webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;}
-  .page{max-width:660px;margin:0 auto;padding:30px 20px 70px;}
-  button{font-family:inherit;}
-  a{color:inherit;}
-  button:focus-visible, .opt:focus-visible{outline:3px solid var(--q4);outline-offset:2px;}
-  [hidden]{display:none !important;}
+  body{background:var(--paper);color:var(--ink);font-family:'Exo 2',-apple-system,'Segoe UI',system-ui,sans-serif;line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(600px 380px at 108% -8%,color-mix(in srgb,var(--f1) 28%,transparent),transparent 70%),radial-gradient(520px 380px at -12% 30%,color-mix(in srgb,var(--f4) 20%,transparent),transparent 70%),radial-gradient(600px 460px at 90% 100%,color-mix(in srgb,var(--f2) 20%,transparent),transparent 70%);
+    background-attachment:fixed;}
+  h1,h2,h3{margin:0;text-wrap:balance;font-weight:900;line-height:1.1;}
+  .page{max-width:700px;margin:0 auto;padding:20px 16px 56px;}
+  button{font-family:inherit;color:inherit;}
+  button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--q4);outline-offset:3px;}
+  [hidden]{display:none!important;}
+  .stack{display:flex;flex-direction:column;gap:18px;}
+  .eyebrow{font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 12px 28px -16px var(--shadow);}
+  .btn{appearance:none;border:none;border-radius:999px;font-weight:800;font-size:1rem;padding:14px 28px;cursor:pointer;background:var(--ink);color:var(--paper);box-shadow:0 8px 18px -8px var(--shadow);}
+  .btn.hot{background:linear-gradient(100deg,#E4362A,#F07A1E);color:#fff;}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none;}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .row.end{justify-content:flex-end;margin-top:18px;}
 
-  @media (prefers-reduced-motion: no-preference){
-    .quiz{animation:slideIn .35s ease both;}
-    .result-emoji{animation:emojiPop .55s cubic-bezier(.34,1.56,.64,1) both;}
-    .qdot{animation:dotPop .38s cubic-bezier(.34,1.56,.64,1) both;transform-box:fill-box;transform-origin:center;}
-    .heroGlow{animation:glowPulse 6s ease-in-out infinite;}
-    .opt{transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;}
-    .opt:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 14px var(--shadow);}
-    .tally-fill{transition:width .8s cubic-bezier(.22,1,.36,1);}
-  }
-  @keyframes slideIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
-  @keyframes emojiPop{0%{opacity:0;transform:scale(.4) rotate(-8deg);}70%{transform:scale(1.12) rotate(3deg);}100%{opacity:1;transform:scale(1) rotate(0);}}
-  @keyframes dotPop{from{opacity:0;transform:scale(0);}to{opacity:1;transform:scale(1);}}
-  @keyframes glowPulse{0%,100%{opacity:1;}50%{opacity:.6;}}
+  /* hero */
+  .hero{position:relative;overflow:hidden;border-radius:28px;padding:30px 24px 26px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--heroink);}
+  .hero h1{font-size:clamp(2.3rem,9vw,4rem);letter-spacing:-.02em;line-height:.96;margin:10px 0 12px;}
+  .hero h1 span{background:linear-gradient(90deg,#FF8A5C,#FFC83D,#5FD395,#8AAEFF);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p{margin:0;max-width:52ch;font-size:1.02rem;opacity:.92;}
+  .hero .eyebrow{color:#FFD9A8;}
+  .floaters span{position:absolute;font-size:1.9rem;opacity:.85;pointer-events:none;}
+  .matrix{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .tile{border-radius:20px;padding:16px;color:#23160C;position:relative;overflow:hidden;}
+  .tile .e{font-size:2.1rem;line-height:1;}
+  .tile .c{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:8px;opacity:.8;}
+  .tile .v{font-size:1.4rem;font-weight:900;line-height:1.05;}
+  .tile .w{font-size:.82rem;font-weight:600;margin-top:4px;line-height:1.35;}
+  .t1{background:linear-gradient(140deg,#FF8A7A,#FF6B5E);} .t2{background:linear-gradient(140deg,#8BE3AE,#4CCB84);}
+  .t3{background:linear-gradient(140deg,#FFDF85,#FFC83D);} .t4{background:linear-gradient(140deg,#A6C0FF,#7FA6FF);}
+  .route{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .route div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;font-size:.78rem;font-weight:700;line-height:1.3;}
+  .route b{display:block;font-size:1.6rem;}
+  .field label{display:block;font-weight:800;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+  .field input{width:100%;max-width:380px;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;}
+  .quote{text-align:center;font-weight:800;font-size:1.15rem;line-height:1.3;max-width:28ch;margin:0 auto;}
+  .quote small{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px;}
 
-  .eyebrow{font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
-
-  /* ---------- Intro ---------- */
-  .intro{display:flex;flex-direction:column;gap:28px;}
-  .hero{
-    position:relative;padding:6px 0 0;overflow:hidden;
-  }
-  .hero::before{
-    content:"";position:absolute;inset:-40px -20px auto auto;width:260px;height:260px;
-    background:radial-gradient(circle, color-mix(in srgb, var(--q1) 30%, transparent), transparent 70%);
-    z-index:-1;
-  }
-  .hero::after{
-    content:"";position:absolute;inset:auto auto -60px -40px;width:240px;height:240px;
-    background:radial-gradient(circle, color-mix(in srgb, var(--q4) 26%, transparent), transparent 70%);
-    z-index:-1;
-  }
-  .hero.heroGlow::before, .hero.heroGlow::after{animation:glowPulse 7s ease-in-out infinite;}
-  .intro h1{font-size:clamp(2.4rem,7.5vw,3.5rem);font-weight:900;line-height:.98;letter-spacing:-.01em;margin-top:6px;}
-  .intro .lead{color:var(--muted);font-size:1.05rem;max-width:52ch;margin:10px 0 0;}
-
-  .hero-chart-wrap{
-    background:var(--surface);border:1px solid var(--line);padding:22px;
-    display:flex;flex-direction:column;align-items:center;gap:16px;
-  }
-  .quote{
-    font-family:var(--font-display);font-weight:700;font-size:1.3rem;line-height:1.18;
-    text-align:center;max-width:26ch;color:var(--ink);
-  }
-  .quote span{font-weight:600;font-size:.72rem;color:var(--muted);display:block;margin-top:10px;letter-spacing:.06em;text-transform:uppercase;}
-
-  .quad-legend{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;}
-  .quad-card{
-    border:1px solid var(--line);padding:14px 16px;display:flex;gap:10px;align-items:flex-start;
-  }
-  .quad-card .qemoji{font-size:1.5rem;line-height:1;flex:none;}
-  .quad-card .qcode{font-weight:700;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;}
-  .quad-card .qverb{font-family:var(--font-display);font-weight:800;font-size:1.25rem;line-height:1.05;margin-top:2px;}
-  .quad-card .qwhen{font-size:.8rem;color:var(--muted);margin-top:3px;}
-  .quad-card.c1{background:color-mix(in srgb, var(--q1) 15%, var(--surface));} .quad-card.c1 .qcode{color:var(--q1);}
-  .quad-card.c2{background:color-mix(in srgb, var(--q2) 15%, var(--surface));} .quad-card.c2 .qcode{color:var(--q2);}
-  .quad-card.c3{background:color-mix(in srgb, var(--q3) 18%, var(--surface));} .quad-card.c3 .qcode{color:var(--q3);}
-  .quad-card.c4{background:color-mix(in srgb, var(--q4) 15%, var(--surface));} .quad-card.c4 .qcode{color:var(--q4);}
-
-  .how-it-works{display:flex;flex-direction:column;gap:6px;}
-  .how-it-works h2{font-size:1.4rem;font-weight:800;}
-  .how-it-works p{color:var(--muted);font-size:.95rem;max-width:56ch;margin:4px 0 0;}
-
-  .start-btn{
-    align-self:flex-start;background:var(--ink);color:var(--paper);border:none;
-    font-family:var(--font-body);font-weight:700;font-size:1rem;padding:15px 30px;cursor:pointer;
-  }
-  .start-btn:hover{background:var(--q1);}
-
-  /* ---------- Quiz ---------- */
-  .quiz-head{
-    display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px;
-  }
-  .quiz-progress{font-weight:600;font-size:.8rem;color:var(--muted);}
-  .quiz-progress b{color:var(--ink);font-variant-numeric:tabular-nums;}
-  .progress-bar{height:4px;background:var(--surface-2);margin-top:6px;width:160px;}
-  .progress-fill{height:100%;background:var(--q1);transition:width .25s ease;}
-
-  .q-ctx{
-    display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.72rem;
-    letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;
-  }
-  .q-text{font-family:var(--font-display);font-weight:700;font-size:1.18rem;line-height:1.35;margin:0 0 20px;max-width:56ch;}
-
+  /* quiz */
+  .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);padding:10px 0;margin-bottom:12px;}
+  .top-row{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:.8rem;color:var(--muted);margin-bottom:8px;}
+  .segs{display:flex;gap:3px;}
+  .segs i{flex:1;height:8px;border-radius:99px;background:var(--surface-2);}
+  .segs i.g{flex:1.6;background:color-mix(in srgb,var(--f3) 35%,var(--surface-2));}
+  .segs i.done{background:linear-gradient(90deg,#E4362A,#F07A1E);} .segs i.now{box-shadow:0 0 0 2px var(--ink) inset;}
+  .scene-head{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .bubble{width:68px;height:68px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;background:linear-gradient(140deg,var(--f3),var(--f1));flex:none;transform:rotate(-5deg);}
+  .bubble.ac{background:linear-gradient(140deg,var(--f4),var(--f2));}
+  .scene-head .grow{flex:1;min-width:0;}
+  .scene-head h2{font-size:1.25rem;}
+  .mini{flex:none;width:78px;}
+  .q-text{font-size:1.06rem;line-height:1.6;margin:0 0 6px;}
+  .ask{font-weight:900;font-size:1.05rem;margin:16px 0 10px;}
   .opts{display:flex;flex-direction:column;gap:10px;}
-  .opt{
-    text-align:left;background:var(--surface);border:1px solid var(--line);padding:14px 16px;
-    font-size:.96rem;color:var(--ink);cursor:pointer;line-height:1.45;
-  }
+  .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:13px 14px;font-size:.98rem;line-height:1.45;font-weight:600;cursor:pointer;}
+  .opt .l{flex:none;width:30px;height:30px;border-radius:10px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;}
   .opt:hover:not(:disabled){border-color:var(--ink);}
-  .opt:disabled{cursor:default;}
   .opt.picked{border-color:var(--ink);background:var(--surface-2);}
+  .opt.picked .l{background:var(--ink);color:var(--paper);}
+  .opt:disabled{cursor:default;}
+  .linkbtn{background:none;border:none;color:var(--muted);font-weight:800;font-size:.85rem;cursor:pointer;padding:10px 0 0;text-decoration:underline;}
 
-  /* ---------- Results ---------- */
-  .results{display:flex;flex-direction:column;gap:28px;}
-  .result-head{
-    text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;
-    padding:26px 20px;border:1px solid var(--line);
-  }
-  .result-head.c1{background:color-mix(in srgb, var(--q1) 16%, var(--surface));}
-  .result-head.c2{background:color-mix(in srgb, var(--q2) 16%, var(--surface));}
-  .result-head.c3{background:color-mix(in srgb, var(--q3) 18%, var(--surface));}
-  .result-head.c4{background:color-mix(in srgb, var(--q4) 16%, var(--surface));}
-  .result-head.cmixed{background:linear-gradient(90deg, color-mix(in srgb, var(--q1) 11%, var(--surface)), color-mix(in srgb, var(--q2) 11%, var(--surface)), color-mix(in srgb, var(--q3) 11%, var(--surface)), color-mix(in srgb, var(--q4) 11%, var(--surface)));}
-  .result-emoji{font-size:2.6rem;line-height:1;}
-  .result-tag{font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;}
-  .result-name{font-size:clamp(2.1rem,7vw,3rem);font-weight:900;line-height:1;}
-  .result-blurb{color:var(--muted);max-width:48ch;font-size:1rem;margin:4px 0 0;}
+  /* games */
+  .gamecard{border:2px solid var(--ink);}
+  .gtag{display:inline-block;background:linear-gradient(100deg,#E4362A,#F07A1E);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:5px 14px;}
+  .gamecard h2{font-size:1.6rem;margin:10px 0 6px;}
+  .gamecard > p{margin:0 0 14px;color:var(--muted);font-weight:600;}
+  .flash{border-radius:20px;background:var(--surface-2);min-height:112px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:1.2rem;line-height:1.35;padding:18px;margin-bottom:12px;}
+  .qgridbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .qb{border:3px solid transparent;border-radius:18px;padding:14px 8px;cursor:pointer;color:#23160C;font-weight:800;line-height:1.25;}
+  .qb b{display:block;font-size:1.15rem;font-weight:900;}
+  .qb small{font-size:.74rem;font-weight:700;}
+  .qb.sel{border-color:var(--ink);transform:scale(1.02);}
+  .qb:disabled{cursor:default;opacity:.45;}
+  .qb:disabled.sel,.qb:disabled.good{opacity:1;}
+  .qb.good{border-color:var(--ink);box-shadow:0 0 0 3px var(--f2);}
+  .fb{margin-top:14px;border-radius:16px;padding:13px 15px;font-weight:600;background:color-mix(in srgb,var(--f3) 26%,var(--surface));border:1px solid var(--line);}
+  .fb.ok{background:color-mix(in srgb,var(--f2) 28%,var(--surface));}
+  .fb b{display:block;font-weight:900;margin-bottom:2px;}
+  .count{font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+  .cv{display:block;width:100%;max-width:375px;height:auto;margin:0 auto;border-radius:18px;border:2px solid var(--ink);touch-action:none;background:var(--surface-2);}
+  .dpad{display:grid;grid-template-columns:repeat(3,60px);grid-template-areas:". u ." "l d r";gap:8px;justify-content:center;margin-top:12px;}
+  .dp{width:60px;height:56px;border-radius:16px;border:none;background:var(--ink);color:var(--paper);font-size:20px;cursor:pointer;touch-action:manipulation;}
+  .dp.u{grid-area:u}.dp.l{grid-area:l}.dp.d{grid-area:d}.dp.r{grid-area:r}
+  .hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:900;margin:0 auto 8px;max-width:375px;font-size:.92rem;}
+  .slots{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;}
+  .slot{display:flex;gap:12px;align-items:center;min-height:48px;padding:9px 12px;border-radius:14px;border:2px dashed var(--line);background:transparent;text-align:left;font-weight:700;font-size:.92rem;cursor:pointer;width:100%;}
+  .slot em{font-style:normal;font-weight:900;color:var(--muted);flex:none;width:52px;font-size:.82rem;}
+  .slot.f{border-style:solid;border-color:var(--ink);background:var(--surface-2);}
+  .pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;}
+  .pool .opt{font-size:.9rem;padding:11px 12px;}
+  .pool .opt.used{opacity:.3;pointer-events:none;}
+  .river{position:relative;border-radius:20px;padding:46px 10px 14px;background:repeating-linear-gradient(100deg,transparent 0 24px,rgba(255,255,255,.22) 24px 29px),linear-gradient(#62CBEF,#2E93D0);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px;}
+  .pad{border:3px solid #17402A;border-radius:48%;background:radial-gradient(circle at 40% 35%,#8BE39A,#3FA85F);color:#0F2A18;font-weight:800;font-size:.82rem;line-height:1.25;min-height:126px;padding:12px 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;}
+  .pad:disabled{cursor:default;}
+  .pad.good{box-shadow:0 0 0 4px #FFF3B0;}
+  .pad.sel{background:radial-gradient(circle at 40% 35%,#FFE48A,#F2B632);}
+  .frog{position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:2.4rem;transition:left .45s cubic-bezier(.4,1.6,.5,1),top .45s cubic-bezier(.4,1.6,.5,1);pointer-events:none;line-height:1;}
 
-  .tally{display:flex;flex-direction:column;gap:8px;}
-  .tally-row{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:10px;}
-  .tally-label{font-size:.74rem;font-weight:700;letter-spacing:.01em;display:flex;align-items:center;gap:6px;}
-  .tally-track{height:10px;background:var(--surface-2);position:relative;}
-  .tally-fill{height:100%;width:0%;}
-  .tally-fill.c1{background:var(--q1);} .tally-fill.c2{background:var(--q2);}
-  .tally-fill.c3{background:var(--q3);} .tally-fill.c4{background:var(--q4);}
-  .tally-n{font-weight:600;font-size:.82rem;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);}
-
-  .tips-box{background:var(--surface);border:1px solid var(--line);padding:20px 22px;}
-  .tips-box .eyebrow{display:block;margin-bottom:10px;}
-  .tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
-  .tips li{font-size:.94rem;line-height:1.5;padding-left:20px;position:relative;}
-  .tips li::before{content:"—";position:absolute;left:0;color:var(--muted);font-weight:700;}
-
-  .result-actions{display:flex;gap:12px;flex-wrap:wrap;}
-  .btn-secondary{
-    background:none;border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:.9rem;
-    padding:12px 18px;cursor:pointer;
-  }
-  .btn-secondary:hover{border-color:var(--ink);}
-
-  .chart-cap{font-size:.76rem;color:var(--muted);text-align:center;font-weight:500;}
-
-  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;text-align:center;}
-
-  .qfill1{fill:var(--q1);} .qfill2{fill:var(--q2);} .qfill3{fill:var(--q3);} .qfill4{fill:var(--q4);}
+  /* results */
+  .result-head{text-align:center;border-radius:28px;padding:30px 20px;color:#23160C;}
+  .result-head.c1{background:linear-gradient(150deg,#FFB0A4,#FF6B5E);} .result-head.c2{background:linear-gradient(150deg,#B7F0CD,#4CCB84);}
+  .result-head.c3{background:linear-gradient(150deg,#FFE9A8,#FFC83D);} .result-head.c4{background:linear-gradient(150deg,#C6D7FF,#7FA6FF);}
+  .result-head.cmixed{background:linear-gradient(110deg,#FF8A7A,#FFD461,#6DD89C,#8FB1FF);}
+  .result-head .emo{font-size:4rem;line-height:1;display:block;}
+  .result-head .tag{display:block;font-weight:800;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;margin-top:8px;}
+  .result-head h2{font-size:clamp(2.2rem,9vw,3.3rem);margin:4px 0 8px;}
+  .result-head p{margin:0 auto;max-width:46ch;font-weight:600;}
+  .chartbox{display:flex;flex-direction:column;align-items:center;gap:10px;}
+  .tally{display:flex;flex-direction:column;gap:10px;}
+  .tally-row{display:grid;grid-template-columns:118px 1fr 46px;gap:10px;align-items:center;font-weight:800;font-size:.82rem;}
+  .track{height:14px;background:var(--surface-2);border-radius:99px;overflow:hidden;}
+  .fill{height:100%;width:0;border-radius:99px;transition:width .9s cubic-bezier(.22,1,.36,1);}
+  .fill.c1{background:var(--f1);} .fill.c2{background:var(--f2);} .fill.c3{background:var(--f3);} .fill.c4{background:var(--f4);}
+  .sec h3{font-size:1.35rem;margin-bottom:4px;}
+  .sec > p{margin:0 0 14px;color:var(--muted);font-weight:600;font-size:.94rem;}
+  .tip{display:flex;gap:12px;padding:14px;border-radius:18px;background:var(--surface-2);}
+  .tip + .tip{margin-top:10px;}
+  .tip .i{flex:none;font-size:1.7rem;line-height:1.1;}
+  .tip b{display:block;font-weight:900;}
+  .tip span{font-size:.94rem;font-weight:500;}
+  .coach{display:flex;gap:14px;align-items:flex-start;border-radius:22px;padding:20px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:var(--heroink);}
+  .av{flex:none;width:54px;height:54px;border-radius:50%;background:linear-gradient(140deg,#FFC83D,#FF6B5E);color:#23160C;display:flex;align-items:center;justify-content:center;font-weight:900;}
+  .coach p{margin:6px 0 0;font-weight:500;}
+  details{border:1px solid var(--line);border-radius:16px;background:var(--surface-2);}
+  details + details{margin-top:8px;}
+  summary{cursor:pointer;padding:12px 15px;font-weight:800;font-size:.92rem;}
+  details .in{padding:0 15px 14px;font-size:.92rem;}
+  details .in p{margin:8px 0 0;}
+  .plan label{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:2px solid var(--line);border-radius:16px;margin-bottom:8px;cursor:pointer;font-weight:600;}
+  .plan input{width:22px;height:22px;flex:none;accent-color:#238A4C;margin-top:1px;}
+  .plan label.on{border-color:var(--f2);background:color-mix(in srgb,var(--f2) 18%,var(--surface));}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;text-align:center;}
+  .qfill1{fill:var(--f1);} .qfill2{fill:var(--f2);} .qfill3{fill:var(--f3);} .qfill4{fill:var(--f4);}
   .qdot{stroke:var(--surface);stroke-width:1.5;}
-  .qgrid{stroke:var(--line);}
-  .qaxis{stroke:var(--muted);}
-  .qframe{stroke:var(--line);fill:none;}
-  svg text.qlabel{fill:var(--muted);font-family:var(--font-body);font-weight:700;}
+  .qgrid{stroke:var(--line);} .qaxis{stroke:var(--muted);} .qframe{stroke:var(--line);fill:none;}
+  svg text.qlabel{fill:var(--muted);font-weight:800;}
+  #party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30;}
+  #party span{position:absolute;top:-40px;animation:fall 3.2s ease-in forwards;}
+  @keyframes fall{to{transform:translateY(112vh) rotate(480deg);opacity:.85;}}
+  @keyframes in{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg);}50%{transform:translateY(-10px) rotate(6deg);}}
+  @media (prefers-reduced-motion:no-preference){
+    .anim{animation:in .35s ease both;}
+    .floaters span{animation:bob 4s ease-in-out infinite;}
+    .opt,.tile,.qb,.pad{transition:transform .15s ease,border-color .15s ease;}
+    .opt:hover:not(:disabled),.tile:hover,.pad:hover:not(:disabled){transform:translateY(-2px);}
+  }
+  @media (max-width:520px){
+    .route{grid-template-columns:1fr 1fr;}
+    .floaters{display:none;}
+    .card{padding:16px;border-radius:18px;}
+    .mini{width:62px;}
+    .bubble{width:54px;height:54px;font-size:1.7rem;border-radius:18px;}
+    .tile{padding:13px;} .tile .v{font-size:1.2rem;}
+    .pad{font-size:.76rem;min-height:132px;padding:10px 5px;}
+    .tally-row{grid-template-columns:104px 1fr 42px;font-size:.76rem;}
+  }
 </style>
-
+</head>
+<body>
 <div class="page"><div id="app"></div>
 <footer>Basado en la matriz de decisiones de Eisenhower. Tus respuestas se procesan solo en este navegador.</footer>
 </div>
-
 <script>
 (function(){
   "use strict";
 
-  var TOTAL_Q = 20;
+  /* ================= Utilidades ================= */
+  var $=function(id){return document.getElementById(id);};
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+  function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function reduced(){return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;}
+  function party(n){var o=$("party");if(o)o.remove();if(reduced())return;var b=el("div");b.id="party";b.setAttribute("aria-hidden","true");var E=["🎉","✨","🎯","⭐","🚀","🏆"];
+    for(var i=0;i<n;i++){var s=el("span",null,E[i%E.length]);s.style.left=(Math.random()*100)+"vw";s.style.fontSize=(18+Math.random()*22)+"px";s.style.animationDelay=(Math.random()*.7)+"s";b.appendChild(s);}
+    document.body.appendChild(b);setTimeout(function(){b.remove();},4600);}
 
-  /* ================= Content ================= */
   var QUADRANTS = {
     1:{code:"C1",verb:"Hacer",when:"Urgente + importante",emoji:"⚡"},
     2:{code:"C2",verb:"Decidir",when:"Importante, no urgente",emoji:"♟️"},
     3:{code:"C3",verb:"Delegar",when:"Urgente, no importante",emoji:"🤝"},
     4:{code:"C4",verb:"Eliminar",when:"Ni urgente ni importante",emoji:"🗑️"}
   };
-
   var QUESTIONS = [
     {ctx:"Trabajo", icon:"💼", text:"Es lunes 8:00 a.m. Tu jefe te escribe que necesita un informe de cierre antes del mediodía, aunque el dato final todavía depende de otra área que no ha respondido. Llevas tres semanas posponiendo sentarte a definir los objetivos del equipo para el trimestre, un compañero te pide ayuda con una tarea que ya le explicaste la semana pasada, y tu celular no para de vibrar con un chat grupal sin nada importante.",
      opts:[
@@ -348,7 +349,6 @@
        {t:"Reviso la notificación del juego móvil.", q:4}
      ]}
   ];
-
   var ARCHETYPES = {
     1:{name:"El Apagafuegos", emoji:"🧯", tag:"Predomina el Cuadrante 1 — Urgente e importante",
       blurb:"Actúas rápido bajo presión y resuelves lo urgente sin dudarlo. El riesgo es vivir siempre ‘apagando incendios’ porque casi nunca alcanzas a prevenirlos.",
@@ -386,21 +386,6 @@
         "Al final de la semana, revisa en qué cuadrante pasaste más tiempo real: te ayudará a ver si tu patrón cambia bajo presión."
       ]}
   };
-
-  /* ================= Utilities ================= */
-  function shuffle(arr){
-    var a = arr.slice();
-    for(var i=a.length-1;i>0;i--){
-      var j = Math.floor(Math.random()*(i+1));
-      var t=a[i]; a[i]=a[j]; a[j]=t;
-    }
-    return a;
-  }
-  function reducedMotion(){
-    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }
-
-  /* ================= Chart ================= */
   function quadrantChart(dots, compact){
     var size = compact ? 160 : 264;
     var margin = compact ? 6 : 34;
@@ -470,150 +455,235 @@
     return svg;
   }
 
-  /* ================= State ================= */
-  var S = { phase:"intro", idx:0, answers:[], order:null };
-
-  function startQuiz(){
-    S = { phase:"quiz", idx:0, answers:[], order:QUESTIONS.map(function(q){ return shuffle(q.opts); }) };
-    render();
-  }
-
-  function pick(qValue, btnEl, wrapEl){
-    if(wrapEl.dataset.locked) return;
-    wrapEl.dataset.locked = "1";
-    Array.prototype.forEach.call(wrapEl.querySelectorAll(".opt"), function(b){ b.disabled = true; });
-    btnEl.classList.add("picked");
-    S.answers.push(qValue);
-    var delay = reducedMotion() ? 120 : 380;
-    setTimeout(function(){
-      S.idx++;
-      if(S.idx >= QUESTIONS.length){ S.phase = "results"; }
-      render();
-    }, delay);
-  }
-
-  function archetypeFor(answers){
-    var counts = {1:0,2:0,3:0,4:0};
-    answers.forEach(function(q){ counts[q]++; });
-    var entries = Object.keys(counts).map(function(k){ return {q:k, n:counts[k]}; }).sort(function(a,b){ return b.n-a.n; });
-    var top = entries[0], second = entries[1];
-    var key = (top.n>=8 && (top.n-second.n)>=3) ? top.q : "mixed";
-    return { key:key, counts:counts, archetype:ARCHETYPES[key] };
-  }
-
-  /* ================= Render ================= */
-  var app = document.getElementById("app");
-
+  /* ================= Recorrido: 20 situaciones + 4 juegos ================= */
+  var STEPS=[];
+  QUESTIONS.forEach(function(q,i){STEPS.push({type:"q",i:i});if(i===4)STEPS.push({type:"g",g:"sort"});if(i===9)STEPS.push({type:"g",g:"snake"});if(i===14)STEPS.push({type:"g",g:"day"});if(i===19)STEPS.push({type:"g",g:"frog"});});
+  var S, stop=null, NAME="";
+  var app=$("app");
+  function clean(){if(stop){stop();stop=null;}}
+  function start(){S={step:0,answers:[],picked:[],order:QUESTIONS.map(function(q){return shuffle(q.opts);}),games:{}};render();}
+  function next(){S.step++;render();}
   function render(){
-    if(S.phase==="intro") return renderIntro();
-    if(S.phase==="quiz") return renderQuiz();
-    return renderResults();
+    clean();window.scrollTo(0,0);
+    if(S.step>=STEPS.length)return renderResults();
+    var st=STEPS[S.step];app.innerHTML="";
+    var top=el("div","top"),tr=el("div","top-row");
+    var qDone=S.answers.length;
+    tr.appendChild(el("span",null,st.type==="q"?"Situación "+(st.i+1)+" de "+QUESTIONS.length:"Minijuego"));
+    tr.appendChild(el("span",null,"Paso "+(S.step+1)+" de "+STEPS.length));top.appendChild(tr);
+    var segs=el("div","segs");STEPS.forEach(function(s,k){segs.appendChild(el("i",(s.type==="g"?"g ":"")+(k<S.step?"done":(k===S.step?"now":""))));});top.appendChild(segs);app.appendChild(top);
+    var box=el("div","anim");app.appendChild(box);
+    if(st.type==="q")renderQuestion(box,st.i);else GAMES[st.g](box);
   }
-
-  function renderIntro(){
-    app.innerHTML =
-      '<div class="intro">'+
-        '<div class="hero heroGlow">'+
-          '<span class="eyebrow">Autodiagnóstico · '+QUESTIONS.length+' situaciones</span>'+
-          '<h1>Tu Estilo de<br>Prioridades</h1>'+
-          '<p class="lead">Un test con situaciones reales de trabajo y de estudio —con sus propios matices y trampas— para descubrir qué cuadrante de la matriz de Eisenhower domina tu forma de decidir qué hacer primero.</p>'+
-        '</div>'+
-        '<div class="hero-chart-wrap">'+
-          quadrantChart([], false)+
-          '<p class="quote">“Lo importante rara vez es urgente, y lo urgente rara vez es importante.”<span>Dwight D. Eisenhower</span></p>'+
-        '</div>'+
-        '<div class="quad-legend">'+
-          '<div class="quad-card c1"><span class="qemoji">'+QUADRANTS[1].emoji+'</span><div><div class="qcode">C1 · '+QUADRANTS[1].when+'</div><div class="qverb">Hacer</div><div class="qwhen">Crisis, plazos que vencen hoy.</div></div></div>'+
-          '<div class="quad-card c2"><span class="qemoji">'+QUADRANTS[2].emoji+'</span><div><div class="qcode">C2 · '+QUADRANTS[2].when+'</div><div class="qverb">Decidir</div><div class="qwhen">Planear, prevenir, desarrollarte.</div></div></div>'+
-          '<div class="quad-card c3"><span class="qemoji">'+QUADRANTS[3].emoji+'</span><div><div class="qcode">C3 · '+QUADRANTS[3].when+'</div><div class="qverb">Delegar</div><div class="qwhen">Interrupciones, pedidos ajenos.</div></div></div>'+
-          '<div class="quad-card c4"><span class="qemoji">'+QUADRANTS[4].emoji+'</span><div><div class="qcode">C4 · '+QUADRANTS[4].when+'</div><div class="qverb">Eliminar</div><div class="qwhen">Relleno, distracción, ruido.</div></div></div>'+
-        '</div>'+
-        '<div class="how-it-works">'+
-          '<h2>Cómo funciona</h2>'+
-          '<p>Vas a ver '+QUESTIONS.length+' situaciones cotidianas —de trabajo y de estudio— con cuatro acciones posibles cada una. Varias tienen un matiz: algo que parece urgente y en realidad no lo es tanto, o al revés. Elige la que harías primero, de instinto, no la que ‘deberías’ elegir. Al final verás qué cuadrante domina tus decisiones y consejos concretos para equilibrarlo.</p>'+
-        '</div>'+
-        '<button class="start-btn" type="button" id="startBtn">Empezar el test</button>'+
-      '</div>';
-    document.getElementById("startBtn").addEventListener("click", startQuiz);
+  function renderQuestion(box,i){
+    var q=QUESTIONS[i],c=el("div","card");box.appendChild(c);
+    var h=el("div","scene-head");h.appendChild(el("div","bubble"+(q.ctx==="Académico"?" ac":""),q.icon));
+    var g=el("div","grow");g.appendChild(el("div","eyebrow","Escenario "+q.ctx));g.appendChild(el("h2",null,"¿Qué harías primero?"));h.appendChild(g);
+    var m=el("div","mini");m.innerHTML=quadrantChart(S.answers,true);h.appendChild(m);c.appendChild(h);
+    c.appendChild(el("p","q-text",q.text));c.appendChild(el("div","ask","Elige de instinto:"));
+    var wrap=el("div","opts");c.appendChild(wrap);var locked=false;
+    S.order[i].forEach(function(o,k){var b=el("button","opt");b.type="button";b.dataset.q=o.q;b.appendChild(el("span","l","ABCD"[k]));b.appendChild(el("span",null,o.t));
+      b.addEventListener("click",function(){if(locked)return;locked=true;Array.prototype.forEach.call(wrap.children,function(x){x.disabled=true;});b.classList.add("picked");
+        S.answers.push(o.q);S.picked[i]=o;setTimeout(next,reduced()?100:420);});wrap.appendChild(b);});
   }
-
-  function renderQuiz(){
-    var q = QUESTIONS[S.idx];
-    var opts = S.order[S.idx];
-    var pct = Math.round((S.idx/QUESTIONS.length)*100);
-    var optsHtml = opts.map(function(o){
-      return '<button type="button" class="opt" data-q="'+o.q+'">'+o.t+'</button>';
-    }).join("");
-    app.innerHTML =
-      '<div class="quiz">'+
-        '<div class="quiz-head">'+
-          '<div>'+
-            '<div class="quiz-progress">Situación <b>'+(S.idx+1)+'</b> de <b>'+QUESTIONS.length+'</b></div>'+
-            '<div class="progress-bar"><div class="progress-fill" style="width:'+pct+'%"></div></div>'+
-          '</div>'+
-          quadrantChart(S.answers, true)+
-        '</div>'+
-        '<div class="q-ctx">'+q.icon+' '+q.ctx+'</div>'+
-        '<p class="q-text">'+q.text+'</p>'+
-        '<div class="opts" id="optsWrap">'+optsHtml+'</div>'+
-      '</div>';
-    var wrap = document.getElementById("optsWrap");
-    Array.prototype.forEach.call(wrap.querySelectorAll(".opt"), function(btn){
-      btn.addEventListener("click", function(){
-        pick(parseInt(btn.getAttribute("data-q"),10), btn, wrap);
-      });
-    });
+  function gameShell(box,num,title,desc){
+    var c=el("div","card gamecard");box.appendChild(c);c.appendChild(el("span","gtag","Juego "+num+" de 4"));c.appendChild(el("h2",null,title));c.appendChild(el("p",null,desc));return c;
   }
+  function finishGame(c,text){
+    var f=el("div","fb ok");f.appendChild(el("b",null,"Consejo del coach"));f.appendChild(el("span",null,text));c.appendChild(f);
+    var r=el("div","row end");var n=el("button","btn hot",S.step===STEPS.length-1?"Ver mi resultado →":"Seguir la ruta →");n.type="button";n.addEventListener("click",next);r.appendChild(n);c.appendChild(r);
+    f.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  function skipBtn(c){var s=el("button","linkbtn","Saltar este juego");s.type="button";s.addEventListener("click",next);c.appendChild(s);return s;}
 
+  var GAMES={};
+  /* --- 1. Clasifica la bandeja --- */
+  var CARDS=[
+    {s:"📄 El informe que tu jefe pidió para hoy al mediodía",q:1,x:"Es urgente e importante: tiene plazo hoy y afecta tu trabajo."},
+    {s:"🎯 Definir tus objetivos del trimestre",q:2,x:"Importa mucho y no vence hoy: ponle fecha antes de que se vuelva urgente."},
+    {s:"🖨️ Imprimirle a un compañero algo que él puede imprimir",q:3,x:"Parece urgente porque te lo piden ya, pero no es importante para ti."},
+    {s:"😂 Leer la cadena de chistes del correo",q:4,x:"Ni urgente ni importante: se puede eliminar."},
+    {s:"🎓 Preparar con calma la sustentación del próximo mes",q:2,x:"Define mucho y hay tiempo: es Cuadrante 2."},
+    {s:"🔥 Se cayó el sistema en plena entrega a un cliente y no hay plan alterno",q:1,x:"Crisis real con impacto: se atiende ya."},
+    {s:"🗣️ Una reunión «rápida» sobre un tema que no te compete",q:3,x:"Urgente para otro, no importante para ti: delega o declina con respeto."},
+    {s:"📺 Ver videos recomendados antes de estudiar",q:4,x:"Distracción: reemplázala por un descanso planeado."}
+  ];
+  GAMES.sort=function(box){
+    var c=gameShell(box,1,"📥 Clasifica la bandeja","Lleva cada tarea a su cuadrante. Si fallas, te explico y sigues.");
+    var order=shuffle(CARDS),i=0,ok=0,miss={};
+    var count=el("div","count"),card=el("div","flash"),grid=el("div","qgridbtn"),fb=el("div");c.appendChild(count);c.appendChild(card);c.appendChild(grid);c.appendChild(fb);var sk=skipBtn(c);
+    function show(){var it=order[i];count.textContent="Tarea "+(i+1)+" de "+order.length;card.textContent=it.s;grid.innerHTML="";fb.innerHTML="";
+      [1,2,3,4].forEach(function(n){var b=el("button","qb t"+n);b.type="button";b.dataset.q=n;b.appendChild(el("b",null,QUADRANTS[n].emoji+" "+QUADRANTS[n].verb));b.appendChild(el("small",null,QUADRANTS[n].when));
+        b.addEventListener("click",function(){Array.prototype.forEach.call(grid.children,function(x){x.disabled=true;});b.classList.add("sel");grid.children[it.q-1].classList.add("good");
+          var good=n===it.q;if(good)ok++;else miss[it.q]=(miss[it.q]||0)+1;
+          var f=el("div","fb"+(good?" ok":""));f.appendChild(el("b",null,good?"¡Bien ubicada!":"Va en "+QUADRANTS[it.q].verb+" (C"+it.q+")"));f.appendChild(el("span",null,it.x));fb.appendChild(f);
+          var nx=el("button","btn",i<order.length-1?"Siguiente tarea":"Ver consejo");nx.type="button";nx.style.marginTop="12px";nx.addEventListener("click",function(){i++;if(i<order.length)show();else end();});fb.appendChild(nx);});grid.appendChild(b);});}
+    function end(){sk.remove();count.textContent="Bandeja vacía";card.textContent="Ubicaste bien "+ok+" de "+order.length+" tareas";grid.remove();fb.remove();
+      var worst=Object.keys(miss).sort(function(a,b){return miss[b]-miss[a];})[0];
+      var t=!worst?"Distingues muy bien urgencia de importancia. Úsalo antes de decir «sí» a cualquier pedido.":({1:"Te costó reconocer las crisis reales. Pregunta: ¿qué pasa si no lo hago hoy? Si el daño es grande, es Cuadrante 1.",2:"Te costó ver lo importante que no grita. Revisa cada semana qué te acerca a tus metas y ponle fecha.",3:"Confundes lo urgente de otros con lo tuyo. Antes de aceptar pregunta: ¿es importante para mí?",4:"Algunas distracciones se te cuelan como tareas. Si no aporta ni urge, elimínalo o déjalo como premio después."})[worst];
+      S.games.sort={ok:ok,total:order.length,tip:t};if(ok===order.length)party(24);finishGame(c,t);}
+    show();
+  };
+  /* --- 2. Serpiente --- */
+  GAMES.snake=function(box){
+    var c=gameShell(box,2,"🐍 Serpiente de prioridades","Come 8 cosas importantes (⭐📚🎯💪) y esquiva las distracciones (📱🎮🍿💬). No hay vidas: si caes en una, sigues.");
+    var N=15,C=25,W=N*C,TARGET=8;
+    var hud=el("div","hud"),h1=el("span",null,"Importantes: 0 de "+TARGET),h2=el("span",null,"Distracciones: 0");hud.appendChild(h1);hud.appendChild(h2);c.appendChild(hud);
+    var cv=el("canvas","cv");cv.width=W;cv.height=W;cv.setAttribute("aria-label","Serpiente de prioridades");c.appendChild(cv);var ctx=cv.getContext("2d");
+    var pad=el("div","dpad");[["u","▲","up"],["l","◀","left"],["d","▼","down"],["r","▶","right"]].forEach(function(p){var b=el("button","dp "+p[0],p[1]);b.type="button";b.setAttribute("aria-label",p[2]);b.addEventListener("pointerdown",function(e){e.preventDefault();dirTo(p[2]);});pad.appendChild(b);});c.appendChild(pad);
+    var msg=el("div");c.appendChild(msg);var end1=el("button","linkbtn","Terminar el juego");end1.type="button";c.appendChild(end1);
+    var GOOD=["⭐","📚","🎯","💪"],BAD=["📱","🎮","🍿","💬"];
+    var V={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},OPP={up:"down",down:"up",left:"right",right:"left"},K={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right"};
+    var snake=[{x:7,y:7},{x:6,y:7},{x:5,y:7}],dir="right",queue=[],items=[],eat=0,bad=0,state="ready",timer=0;
+    function free(){for(var t=0;t<300;t++){var x=Math.floor(Math.random()*N),y=Math.floor(Math.random()*N),b=false;snake.concat(items).forEach(function(s){if(s.x===x&&s.y===y)b=true;});if(!b&&Math.abs(x-snake[0].x)+Math.abs(y-snake[0].y)>3)return{x:x,y:y};}return null;}
+    function spawn(good){var p=free();if(!p)return;var a=good?GOOD:BAD;p.e=a[Math.floor(Math.random()*a.length)];p.good=good;items.push(p);}
+    spawn(true);spawn(true);spawn(true);spawn(false);spawn(false);
+    function dirTo(d){if(state==="over")return;var last=queue.length?queue[queue.length-1]:dir;if(d!==last&&OPP[d]!==last&&queue.length<2)queue.push(d);if(state==="ready"){state="play";timer=setTimeout(step,190);}}
+    function kd(e){if(!K[e.key])return;e.preventDefault();dirTo(K[e.key]);}document.addEventListener("keydown",kd);
+    var sx=0,sy=0;cv.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+    cv.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;dirTo(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"));},{passive:true});
+    function step(){if(state!=="play")return;if(queue.length)dir=queue.shift();var v=V[dir],nx=(snake[0].x+v[0]+N)%N,ny=(snake[0].y+v[1]+N)%N;
+      for(var i=1;i<snake.length;i++)if(snake[i].x===nx&&snake[i].y===ny){snake=snake.slice(0,Math.max(3,i));break;}
+      snake.unshift({x:nx,y:ny});var hit=-1;items.forEach(function(it,k){if(it.x===nx&&it.y===ny)hit=k;});
+      if(hit>=0){var it=items.splice(hit,1)[0];if(it.good){eat++;spawn(true);}else{bad++;snake.pop();if(snake.length>3)snake.pop();spawn(false);msg.innerHTML="";var f=el("div","fb");f.textContent=it.e+" ¡Distracción! Te frenó un poco. Sigue con lo importante.";msg.appendChild(f);}
+        h1.textContent="Importantes: "+eat+" de "+TARGET;h2.textContent="Distracciones: "+bad;if(eat>=TARGET){draw();end();return;}}
+      else snake.pop();draw();timer=setTimeout(step,Math.max(120,190-eat*6));}
+    function draw(){var cs=getComputedStyle(document.documentElement);ctx.fillStyle=cs.getPropertyValue("--surface-2");ctx.fillRect(0,0,W,W);
+      ctx.globalAlpha=.08;ctx.fillStyle=cs.getPropertyValue("--ink");for(var a=0;a<N;a++)for(var b=0;b<N;b++)if((a+b)%2===0)ctx.fillRect(a*C,b*C,C,C);ctx.globalAlpha=1;
+      items.forEach(function(it){ctx.fillStyle=it.good?"rgba(76,203,132,.45)":"rgba(255,107,94,.4)";ctx.beginPath();ctx.arc(it.x*C+C/2,it.y*C+C/2,C/2-1,0,7);ctx.fill();ctx.font='17px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#000";ctx.fillText(it.e,it.x*C+C/2,it.y*C+C/2+1);});
+      snake.forEach(function(s,i){ctx.fillStyle=i===0?"#E4362A":"#F07A1E";ctx.beginPath();if(ctx.roundRect)ctx.roundRect(s.x*C+2,s.y*C+2,C-4,C-4,8);else ctx.rect(s.x*C+2,s.y*C+2,C-4,C-4);ctx.fill();});
+      ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(snake[0].x*C+C*.35,snake[0].y*C+C*.4,2.6,0,7);ctx.arc(snake[0].x*C+C*.65,snake[0].y*C+C*.4,2.6,0,7);ctx.fill();
+      if(state==="ready"){ctx.fillStyle="rgba(43,29,18,.65)";ctx.fillRect(0,W/2-30,W,60);ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font='800 16px "Exo 2",system-ui,sans-serif';ctx.fillText("Pulsa una flecha para empezar",W/2,W/2);}}
+    function halt(){state="over";clearTimeout(timer);document.removeEventListener("keydown",kd);}
+    function end(){if(state==="over")return;halt();draw();pad.remove();end1.remove();msg.innerHTML="";
+      var t=eat===0&&bad===0?"No alcanzaste a jugar. La idea: elegir lo importante y esquivar lo que te roba tiempo.":bad===0?"Cero distracciones: sabes proteger tu foco. Repítelo con el celular en otra habitación.":bad<=2?"Caíste en pocas distracciones. Identifica cuál es tu favorita y ponle un horario fijo.":"Las distracciones te frenaron varias veces. Prueba bloques de 25 minutos sin notificaciones.";
+      S.games.snake={eat:eat,bad:bad,tip:t};if(eat>=TARGET)party(24);finishGame(c,t);}
+    end1.addEventListener("click",end);draw();stop=halt;
+  };
+  /* --- 3. Arma tu día --- */
+  var DAY=[
+    {t:"📄 Entregar hoy el informe pendiente",q:1},{t:"🎯 Avanzar en tu proyecto de grado o meta grande",q:2},{t:"📚 Estudiar con anticipación para el próximo examen",q:2},
+    {t:"💪 Hacer ejercicio o descansar a propósito",q:2},{t:"🗓️ Planear tu semana",q:2},{t:"🔥 Resolver un error que bloquea a un cliente hoy",q:1},
+    {t:"🙋 Hacerle a un compañero algo que él puede hacer",q:3},{t:"📞 Reunión ajena marcada como «urgente»",q:3},{t:"📱 Revisar redes «cinco minuticos»",q:4},{t:"📺 Maratón de la serie nueva",q:4}
+  ];
+  var HOURS=["8:00","9:30","11:00","2:00","3:30","5:00"];
+  GAMES.day=function(box){
+    var c=gameShell(box,3,"🗓️ Arma tu día","Tienes 6 bloques. Toca las tareas en el orden en que las harías. Toca un bloque para quitarlo.");
+    var tasks=shuffle(DAY),plan=[],slots=el("div","slots"),pool=el("div","pool");c.appendChild(slots);c.appendChild(pool);
+    var r=el("div","row end"),ok=el("button","btn hot","Confirmar mi día");ok.type="button";r.appendChild(ok);c.appendChild(r);var sk=skipBtn(c);
+    function draw(){slots.innerHTML="";pool.innerHTML="";HOURS.forEach(function(h,k){var s=el("button","slot"+(plan[k]!==undefined?" f":""));s.type="button";s.appendChild(el("em",null,h));s.appendChild(el("span",null,plan[k]!==undefined?tasks[plan[k]].t:"Bloque libre"));s.addEventListener("click",function(){if(plan[k]!==undefined){plan.splice(k,1);draw();}});slots.appendChild(s);});
+      tasks.forEach(function(t,i){var b=el("button","opt"+(plan.indexOf(i)>-1?" used":""));b.type="button";b.dataset.q=t.q;b.appendChild(el("span",null,t.t));b.addEventListener("click",function(){if(plan.length<6&&plan.indexOf(i)===-1){plan.push(i);draw();}});pool.appendChild(b);});
+      ok.disabled=plan.length!==6;}
+    ok.addEventListener("click",function(){var qs=plan.map(function(i){return tasks[i].q;}),n={1:0,2:0,3:0,4:0};qs.forEach(function(q){n[q]++;});
+      var early=qs.slice(0,3).filter(function(q){return q<=2;}).length;var tips=[];
+      if(n[1]<2)tips.push("Dejaste por fuera algo que de verdad vencía hoy: lo urgente e importante va primero.");
+      if(n[2]<2)tips.push("Casi no reservaste tiempo para el Cuadrante 2: sin él, mañana todo será urgente.");
+      if(n[4]>0)tips.push("Metiste "+n[4]+" distracción(es) en tu horario: si quieres un premio, ponlo al final y con límite.");
+      if(n[3]>0)tips.push("Hay pedidos de otros en tu agenda: delega, aplaza o di «te ayudo después».");
+      if(early<3&&tips.length<3)tips.push("Pon lo importante en las primeras horas, cuando tienes más energía.");
+      if(!tips.length)tips.push("¡Día muy bien armado! Primero lo urgente e importante y buen espacio para lo estratégico.");
+      Array.prototype.forEach.call(slots.children,function(s,k){s.disabled=true;s.style.borderColor="var(--f"+qs[k]+")";s.appendChild(el("span",null," "+QUADRANTS[qs[k]].emoji));});
+      pool.remove();r.remove();sk.remove();S.games.day={n:n,tip:tips.slice(0,2).join(" ")};if(n[3]===0&&n[4]===0&&n[2]>=3)party(24);finishGame(c,tips.slice(0,2).join(" "));});
+    draw();
+  };
+  /* --- 4. La rana decide --- */
+  var JUMPS=[
+    [{t:"Responder un meme del grupo",q:4},{t:"Entregar el trabajo que vence en una hora y pesa mucho",q:1},{t:"Prestar apuntes a quien faltó porque quiso",q:3}],
+    [{t:"Planear el estudio del mes",q:2},{t:"Ver las ofertas del día",q:4},{t:"Imprimir algo de un compañero",q:3}],
+    [{t:"Atender una llamada ajena «urgente»",q:3},{t:"Revisar redes",q:4},{t:"Construir tu portafolio",q:2}],
+    [{t:"Corregir hoy un error grave que afecta a un cliente",q:1},{t:"Asistir a una reunión que no te compete",q:3},{t:"Ordenar tus fotos del celular",q:4}],
+    [{t:"Jugar un rato antes de empezar",q:4},{t:"Documentar un proceso clave antes de que sea tarde",q:2},{t:"Revisar otra vez un archivo ya revisado",q:3}],
+    [{t:"Leer la cadena de «reenviar a todos»",q:4},{t:"Explicar lo que ya está en el manual",q:3},{t:"Prepararte para el examen de admisión de este año",q:2}]
+  ];
+  GAMES.frog=function(box){
+    var c=gameShell(box,4,"🐸 La rana decide","¿A qué nenúfar salta primero? Elige la tarea con más prioridad. La rana nunca se cae.");
+    var i=0,ok=0,count=el("div","count"),river=el("div","river"),fb=el("div");c.appendChild(count);c.appendChild(river);c.appendChild(fb);var sk=skipBtn(c);
+    function show(){count.textContent="Salto "+(i+1)+" de "+JUMPS.length;river.innerHTML="";fb.innerHTML="";var frog=el("div","frog","🐸");
+      var set=shuffle(JUMPS[i]),best=Math.min.apply(null,set.map(function(o){return o.q;}));
+      set.forEach(function(o){var p=el("button","pad",o.t);p.type="button";p.dataset.q=o.q;p.addEventListener("click",function(){Array.prototype.forEach.call(river.querySelectorAll(".pad"),function(x,k){x.disabled=true;if(set[k].q===best)x.classList.add("good");});p.classList.add("sel");
+          frog.style.left=(p.offsetLeft+p.offsetWidth/2)+"px";frog.style.top=(p.offsetTop-26)+"px";var good=o.q===best;if(good)ok++;var b=set.filter(function(x){return x.q===best;})[0];
+          var f=el("div","fb"+(good?" ok":""));f.appendChild(el("b",null,good?"¡Buen salto!":"Salto válido, pero había uno mejor"));f.appendChild(el("span",null,"«"+b.t+"» es C"+best+" · "+QUADRANTS[best].verb+". Lo que elegiste es C"+o.q+" · "+QUADRANTS[o.q].when.toLowerCase()+"."));fb.appendChild(f);
+          var n=el("button","btn",i<JUMPS.length-1?"Siguiente salto 🐸":"Ver consejo");n.type="button";n.style.marginTop="12px";n.addEventListener("click",function(){i++;if(i<JUMPS.length)show();else end();});fb.appendChild(n);});river.appendChild(p);});
+      river.appendChild(frog);}
+    function end(){sk.remove();count.textContent="La rana llegó a la meta";river.remove();fb.remove();c.appendChild(el("div","flash","🏁 Saltos acertados: "+ok+" de "+JUMPS.length));
+      var t=ok>=5?"Priorizas con claridad. Sigue preguntando primero por la importancia y después por la urgencia.":ok>=3?"Vas bien. Antes de saltar, pregunta: ¿qué consecuencia tiene no hacerlo?":"Haz una pausa antes de decidir: separa urgente de importante en dos preguntas distintas.";
+      S.games.frog={ok:ok,total:JUMPS.length,tip:t};if(ok>=5)party(24);finishGame(c,t);}
+    show();
+  };
+
+  /* ================= Resultado ================= */
+  function archetypeFor(answers){
+    var counts={1:0,2:0,3:0,4:0};answers.forEach(function(q){counts[q]++;});
+    var e=Object.keys(counts).map(function(k){return{q:k,n:counts[k]};}).sort(function(a,b){return b.n-a.n;});
+    var key=(e[0].n>=8&&(e[0].n-e[1].n)>=3)?e[0].q:"mixed";return{key:key,counts:counts,archetype:ARCHETYPES[key]};
+  }
+  function answerTips(counts){
+    var t=[];
+    if(counts[2]>=12)t.push(["♟️","Proteges lo importante","Elegiste el Cuadrante 2 en "+counts[2]+" de 20 situaciones. Cuida que ese plan tenga fechas reales y deja margen para crisis de verdad."]);
+    else if(counts[2]<=6)t.push(["🌱","Dale espacio a lo importante","Solo "+counts[2]+" de 20 decisiones fueron del Cuadrante 2. Reserva hoy mismo 30 minutos en tu agenda para algo que no vence todavía."]);
+    else t.push(["📈","Ya piensas a futuro","Elegiste el Cuadrante 2 en "+counts[2]+" de 20. Súbelo poco a poco: empieza cada día por una tarea importante."]);
+    if(counts[1]>=6)t.push(["🧯","Cuidado con las falsas urgencias","En "+counts[1]+" situaciones corriste a apagar el incendio. Varias tenían margen: pregunta «¿qué pasa si lo hago mañana?»."]);
+    if(counts[3]>=4)t.push(["🙋","Aprende a decir «ahora no»","Atendiste pedidos ajenos "+counts[3]+" veces. Frase útil: «Con gusto, después de terminar esto que tengo pendiente»."]);
+    if(counts[4]>=3)t.push(["📵","Cierra la fuga de tiempo","Elegiste distracciones "+counts[4]+" veces. Silencia notificaciones mientras trabajas y revísalas en dos horarios fijos."]);
+    var w=S.answers.slice(0,10).filter(function(q){return q===2;}).length,a=S.answers.slice(10).filter(function(q){return q===2;}).length;
+    if(w-a>=2)t.push(["🎓","Lleva tu foco al estudio","Decides mejor en el trabajo ("+w+"/10 en C2) que en lo académico ("+a+"/10). Aplica en tus estudios la misma pausa."]);
+    else if(a-w>=2)t.push(["💼","Lleva tu foco al trabajo","Decides mejor en lo académico ("+a+"/10 en C2) que en el trabajo ("+w+"/10). Planea tu semana laboral como planeas tus materias."]);
+    return t;
+  }
+  var COACH={
+    1:"respira: no todo lo que suena fuerte es importante. Tu energía para resolver es enorme; si apartas un rato diario para prevenir, vas a apagar cada vez menos incendios.",
+    2:"tienes una mirada estratégica muy valiosa. Cuídala: ponle fecha a tus sueños, descansa a propósito y ayuda a otros a planear.",
+    3:"ayudar habla bien de ti, y tus metas también merecen tu ayuda. Aprende a poner límites con cariño: decir «después» no es decir «no me importas».",
+    4:"no te castigues por distraerte: obsérvalo. Elige una sola tarea importante al día, protégela 25 minutos y celebra. El hábito se construye pequeño.",
+    mixed:"tu flexibilidad es un buen punto de partida. Ahora dale un criterio: primero pregunta si importa y después si urge. Con eso tus decisiones tendrán dirección."
+  };
   function renderResults(){
-    var result = archetypeFor(S.answers);
-    var a = result.archetype;
-    var headCls = result.key==="mixed" ? "cmixed" : ("c"+result.key);
-    var tagColor = result.key==="mixed" ? "var(--muted)" : ("var(--q"+result.key+")");
-    var tipsHtml = a.tips.map(function(t){ return '<li>'+t+'</li>'; }).join("");
-    var order = [1,2,3,4];
-    var tallyHtml = order.map(function(q){
-      var n = result.counts[q];
-      var pct = Math.round((n/QUESTIONS.length)*100);
-      return '<div class="tally-row">'+
-        '<div class="tally-label">'+QUADRANTS[q].emoji+' C'+q+' · '+QUADRANTS[q].verb+'</div>'+
-        '<div class="tally-track"><div class="tally-fill c'+q+'" data-target="'+pct+'"></div></div>'+
-        '<div class="tally-n">'+n+'/'+QUESTIONS.length+'</div>'+
-      '</div>';
-    }).join("");
+    app.innerHTML="";var res=archetypeFor(S.answers),A=res.archetype,wrap=el("div","stack anim");app.appendChild(wrap);
+    var h=el("div","result-head "+(res.key==="mixed"?"cmixed":"c"+res.key));h.appendChild(el("span","emo",A.emoji));h.appendChild(el("span","tag",(NAME?NAME+" · ":"")+A.tag));h.appendChild(el("h2",null,A.name));h.appendChild(el("p",null,A.blurb));wrap.appendChild(h);
+    var c1=el("div","card chartbox");var chart=el("div");chart.style.width="100%";chart.style.textAlign="center";chart.innerHTML=quadrantChart(S.answers,false);c1.appendChild(chart);c1.appendChild(el("div","eyebrow","Cada punto es una de tus 20 respuestas"));
+    var tally=el("div","tally");tally.style.width="100%";[1,2,3,4].forEach(function(q){var r=el("div","tally-row");r.appendChild(el("span",null,QUADRANTS[q].emoji+" "+QUADRANTS[q].verb));var tr=el("div","track"),f=el("div","fill c"+q);f.dataset.w=Math.round(res.counts[q]/QUESTIONS.length*100);tr.appendChild(f);r.appendChild(tr);r.appendChild(el("span",null,res.counts[q]+"/20"));tally.appendChild(r);});c1.appendChild(tally);wrap.appendChild(c1);
 
-    app.innerHTML =
-      '<div class="results">'+
-        '<div class="result-head '+headCls+'">'+
-          '<span class="result-emoji">'+a.emoji+'</span>'+
-          '<span class="result-tag" style="color:'+tagColor+'">'+a.tag+'</span>'+
-          '<h2 class="result-name">'+a.name+'</h2>'+
-          '<p class="result-blurb">'+a.blurb+'</p>'+
-        '</div>'+
-        '<div class="hero-chart-wrap">'+
-          quadrantChart(S.answers, false)+
-          '<p class="chart-cap">Cada punto es una de tus '+QUESTIONS.length+' respuestas.</p>'+
-        '</div>'+
-        '<div class="tally">'+tallyHtml+'</div>'+
-        '<div class="tips-box">'+
-          '<span class="eyebrow">Consejos para tu estilo</span>'+
-          '<ul class="tips">'+tipsHtml+'</ul>'+
-        '</div>'+
-        '<div class="result-actions">'+
-          '<button class="start-btn" type="button" id="retryBtn">Repetir el test</button>'+
-        '</div>'+
-      '</div>';
-    document.getElementById("retryBtn").addEventListener("click", startQuiz);
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        Array.prototype.forEach.call(document.querySelectorAll(".tally-fill"), function(el){
-          el.style.width = el.getAttribute("data-target")+"%";
-        });
-      });
-    });
+    var c2=el("div","card sec");c2.appendChild(el("h3",null,"💡 Consejos según tus respuestas"));c2.appendChild(el("p",null,"Salen de lo que elegiste en las 20 situaciones."));
+    function tip(parent,i,t,x){var d=el("div","tip");d.appendChild(el("div","i",i));var b=el("div");b.appendChild(el("b",null,t));b.appendChild(el("span",null,x));d.appendChild(b);parent.appendChild(d);}
+    answerTips(res.counts).forEach(function(t){tip(c2,t[0],t[1],t[2]);});wrap.appendChild(c2);
+
+    var G=S.games,names={sort:["📥","Clasifica la bandeja"],snake:["🐍","Serpiente de prioridades"],day:["🗓️","Arma tu día"],frog:["🐸","La rana decide"]};
+    var c3=el("div","card sec");c3.appendChild(el("h3",null,"🎮 Lo que mostraron tus juegos"));c3.appendChild(el("p",null,"Los juegos que saltaste no se evalúan."));
+    Object.keys(names).forEach(function(k){tip(c3,names[k][0],names[k][1],G[k]?G[k].tip:"No explorado.");});wrap.appendChild(c3);
+
+    var c4=el("div","card sec");c4.appendChild(el("h3",null,"🔁 Decisiones para repensar"));
+    var rev=QUESTIONS.map(function(q,i){return{q:q,i:i,o:S.picked[i]};}).filter(function(x){return x.o&&x.o.q!==2;});
+    c4.appendChild(el("p",null,rev.length?"En estas situaciones no elegiste la opción estratégica (Cuadrante 2). Ábrelas y compara.":"Elegiste la opción estratégica en las 20 situaciones. ¡Extraordinario!"));
+    rev.forEach(function(x){var d=document.createElement("details");var s=document.createElement("summary");s.textContent=x.q.icon+" Situación "+(x.i+1)+" · "+x.q.ctx+" · elegiste "+QUADRANTS[x.o.q].verb;d.appendChild(s);var inn=el("div","in");inn.appendChild(el("p",null,x.q.text));
+      var p1=el("p");p1.appendChild(el("b",null,"Tu elección: "));p1.appendChild(document.createTextNode(x.o.t));inn.appendChild(p1);var p2=el("p");p2.appendChild(el("b",null,"Opción estratégica: "));p2.appendChild(document.createTextNode(x.q.opts.filter(function(o){return o.q===2;})[0].t));inn.appendChild(p2);d.appendChild(inn);c4.appendChild(d);});wrap.appendChild(c4);
+
+    var c5=el("div","card sec");c5.appendChild(el("h3",null,"🎯 Consejos para tu estilo"));c5.appendChild(el("p",null,A.name+": tres acciones para equilibrar tu matriz. Márcalas cuando las cumplas."));var pl=el("div","plan");
+    A.tips.forEach(function(t){var l=document.createElement("label"),cb=document.createElement("input");cb.type="checkbox";l.appendChild(cb);l.appendChild(el("span",null,t));cb.addEventListener("change",function(){l.classList.toggle("on",cb.checked);if(cb.checked)party(10);});pl.appendChild(l);});c5.appendChild(pl);wrap.appendChild(c5);
+
+    var co=el("div","coach");co.appendChild(el("div","av","CG"));var cb=el("div");cb.appendChild(el("b",null,"Mensaje del Coach Camilo Gallego"));cb.appendChild(el("p",null,(NAME?NAME+", ":"")+(NAME?COACH[res.key]:COACH[res.key].charAt(0).toUpperCase()+COACH[res.key].slice(1))));co.appendChild(cb);wrap.appendChild(co);
+    wrap.appendChild(el("div","eyebrow","📸 Toma una captura de tu resultado para guardarlo")).style.textAlign="center";
+    var r=el("div","row");r.style.justifyContent="center";var again=el("button","btn ghost","Repetir el recorrido");again.type="button";again.addEventListener("click",renderIntro);r.appendChild(again);wrap.appendChild(r);
+    party(26);requestAnimationFrame(function(){requestAnimationFrame(function(){Array.prototype.forEach.call(document.querySelectorAll(".fill"),function(f){f.style.width=f.dataset.w+"%";});});});
   }
 
-  /* ================= Init ================= */
-  render();
+  /* ================= Inicio ================= */
+  function renderIntro(){
+    clean();window.scrollTo(0,0);
+    var tiles=[1,2,3,4].map(function(n){var w={1:"Crisis y plazos que vencen hoy.",2:"Planear, prevenir y crecer.",3:"Interrupciones y pedidos ajenos.",4:"Relleno, distracción y ruido."}[n];
+      return '<div class="tile t'+n+'"><div class="e">'+QUADRANTS[n].emoji+'</div><div class="c">C'+n+' · '+QUADRANTS[n].when+'</div><div class="v">'+QUADRANTS[n].verb+'</div><div class="w">'+w+'</div></div>';}).join("");
+    app.innerHTML='<div class="stack anim">'+
+      '<div class="hero"><div class="floaters" aria-hidden="true"><span style="right:26px;top:22px">⏰</span><span style="right:110px;top:70px;animation-delay:-1s">🎯</span><span style="right:30px;bottom:24px;animation-delay:-2s">🚀</span></div>'+
+      '<div class="eyebrow">Autodiagnóstico interactivo</div><h1>Tu Estilo de<br><span>Prioridades</span></h1><p>20 situaciones reales de trabajo y estudio, más 4 juegos, para descubrir qué cuadrante de la matriz de Eisenhower manda en tus decisiones.</p></div>'+
+      '<div class="matrix">'+tiles+'</div>'+
+      '<div class="route"><div><b>📥</b>Clasifica la bandeja</div><div><b>🐍</b>Serpiente de prioridades</div><div><b>🗓️</b>Arma tu día</div><div><b>🐸</b>La rana decide</div></div>'+
+      '<div class="card"><p class="quote">“Lo importante rara vez es urgente, y lo urgente rara vez es importante.”<small>Dwight D. Eisenhower</small></p></div>'+
+      '<div class="field"><label for="in-name">Tu nombre (opcional)</label><input id="in-name" type="text" maxlength="40" autocomplete="given-name" placeholder="Para personalizar tu resultado"></div>'+
+      '<div class="row"><button class="btn hot" type="button" id="startBtn">Empezar el recorrido →</button></div></div>';
+    $("in-name").value=NAME;
+    $("startBtn").addEventListener("click",function(){NAME=$("in-name").value.trim();start();});
+  }
+  renderIntro();
 })();
 </script>
+</body>
+</html>
